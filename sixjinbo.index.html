@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>六个津伯 · 健康管家</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",system-ui,sans-serif;}
+    body{background:#f5f5f7;min-height:100vh;padding-bottom:80px;color:#1d1d1f;}
+    header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,0,0,0.05);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;}
+    .logo{font-size:20px;font-weight:700;letter-spacing:-0.5px;color:#1d1d1f;}.logo span{color:#d4af37;}.logo-sub{font-size:10px;font-weight:400;color:#86868b;letter-spacing:0.5px;margin-left:4px;}
+    .header-right{display:flex;align-items:center;gap:6px;}
+    .header-btn{font-size:20px;cursor:pointer;position:relative;padding:6px 10px;border-radius:30px;background:rgba(255,255,255,0.6);border:1px solid rgba(0,0,0,0.04);transition:all .2s;color:#1d1d1f;text-decoration:none;display:flex;align-items:center;gap:4px;font-size:15px;font-weight:500;}
+    .header-btn:active{transform:scale(.95);background:rgba(0,0,0,0.04);}
+    .header-btn .badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:50%;background:#d4af37;color:#fff;font-size:9px;font-weight:600;display:none;align-items:center;justify-content:center;padding:0 4px;}
+    .header-btn .label{font-size:11px;font-weight:500;color:#86868b;}
+    .view{display:none;padding:0 16px 16px;min-height:calc(100vh - 130px);}
+    .view.active{display:block;}
+    .shop-hero{padding:16px 0 6px;text-align:center;}
+    .shop-hero h1{font-size:28px;font-weight:700;letter-spacing:-0.5px;}
+    .shop-hero h1 .gold{color:#d4af37;}
+    .shop-hero .slogan{font-size:13px;color:#1d1d1f;line-height:1.7;max-width:500px;margin:6px auto 0;font-weight:500;padding:0 4px;}
+    .shop-hero .slogan .highlight{color:#d4af37;font-weight:600;}
+    .shop-hero .sub-slogan{font-size:12px;color:#86868b;margin-top:4px;letter-spacing:0.5px;}
+    .shop-search{background:rgba(255,255,255,0.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(0,0,0,0.04);border-radius:28px;padding:8px 16px;margin:12px 0 16px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 12px rgba(0,0,0,0.02);}
+    .shop-search input{flex:1;border:none;background:transparent;font-size:16px;color:#1d1d1f;outline:none;padding:4px 0;}
+    .shop-search input::placeholder{color:#aeaeb2;}
+    .shop-search .search-icon{font-size:18px;color:#aeaeb2;}
+    .shop-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+    .shop-tabs .tab-btn{padding:8px 16px;border-radius:30px;border:1px solid rgba(0,0,0,0.04);background:rgba(255,255,255,0.6);font-size:13px;font-weight:600;color:#86868b;cursor:pointer;transition:all .2s;text-align:center;}
+    .shop-tabs .tab-btn.active{background:#d4af37;color:#fff;border-color:#d4af37;}
+    .shop-tabs .tab-btn:active{transform:scale(.95);}
+    .gold-card{background:rgba(255,255,255,0.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(0,0,0,0.04);border-radius:16px;padding:14px 18px;text-align:center;margin-bottom:14px;box-shadow:0 2px 12px rgba(0,0,0,0.02);}
+    .gold-card .gold-text{font-size:12px;color:#86868b;font-weight:500;}
+    .gold-card .gold-num{font-size:28px;font-weight:700;letter-spacing:-0.5px;margin-top:2px;}
+    .gold-card .gold-num small{font-size:14px;font-weight:400;color:#86868b;}
+    .shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;}
+    .shop-item{background:rgba(255,255,255,0.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(0,0,0,0.04);border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .25s;box-shadow:0 2px 8px rgba(0,0,0,0.02);}
+    .shop-item:active{transform:scale(.96);background:rgba(255,255,255,0.95);}
+    .shop-item .icon{font-size:30px;display:block;margin-bottom:4px;}
+    .shop-item .name{font-size:12px;font-weight:600;}
+    .shop-item .desc{font-size:9px;color:#86868b;margin-top:2px;}
+    .shop-item .price{font-size:12px;font-weight:600;color:#d4af37;margin-top:4px;}
+    .shop-item .tag{font-size:8px;font-weight:600;display:inline-block;margin-top:2px;padding:1px 8px;border-radius:10px;background:rgba(0,0,0,0.04);color:#86868b;}
+    .shop-item .discount-badge{font-size:8px;font-weight:700;display:inline-block;margin-top:2px;padding:1px 8px;border-radius:10px;background:#ff4d4f;color:#fff;}
+    .farm-hero{padding:16px 0 6px;text-align:center;}
+    .farm-hero h1{font-size:28px;font-weight:700;letter-spacing:-0.5px;}
+    .farm-hero h1 .gold{color:#d4af37;}
+    .farm-hero .sub{font-size:14px;color:#86868b;margin-top:2px;}
+    .raise-box{background:rgba(255,255,255,0.8);backdrop-filter:blur(16px);border:1px solid rgba(0,0,0,0.04);border-radius:20px;padding:18px 16px 16px;margin-bottom:14px;box-shadow:0 2px 12px rgba(0,0,0,0.02);}
+    .raise-header{display:flex;align-items:center;gap:14px;margin-bottom:8px;flex-wrap:wrap;}
+    .raise-header .cow-area{display:flex;align-items:center;gap:14px;flex:1;}
+    .raise-header .cow-mini{font-size:48px;cursor:pointer;user-select:none;display:inline-block;transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);}
+    .raise-header .cow-mini.pop{animation:pop 0.5s cubic-bezier(0.34,1.56,0.64,1);}
+    @keyframes pop{0%{transform:scale(1);}30%{transform:scale(1.5);}60%{transform:scale(0.9);}80%{transform:scale(1.15);}100%{transform:scale(1);}}
+    .raise-header .cow-info h3{font-size:17px;font-weight:600;}
+    .raise-header .cow-info p{font-size:12px;color:#86868b;}
+    .raise-header .btn-group{display:flex;gap:6px;flex-wrap:wrap;}
+    .raise-header .feed-btn{background:#d4af37;color:#fff;border:none;border-radius:30px;padding:8px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;box-shadow:0 2px 12px rgba(212,175,55,0.3);}
+    .raise-header .feed-btn:active{transform:scale(.95);opacity:0.8;}
+    .raise-header .feed-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;box-shadow:none;}
+    .raise-header .equip-btn{background:#409eff;color:#fff;border:none;border-radius:30px;padding:8px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;box-shadow:0 2px 12px rgba(64,158,255,0.3);}
+    .raise-header .equip-btn:active{transform:scale(.95);opacity:0.8;}
+    .raise-header .equip-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;box-shadow:none;}
+    .raise-header .equip-btn.equipped{background:#ff6b6b;box-shadow:0 2px 12px rgba(255,107,107,0.3);}
+    .raise-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0;}
+    .stat-item{background:rgba(0,0,0,0.02);border-radius:12px;padding:6px 4px;text-align:center;border:1px solid rgba(0,0,0,0.02);}
+    .stat-item .stat-label{font-size:8px;color:#86868b;text-transform:uppercase;letter-spacing:0.3px;}
+    .stat-item .stat-value{font-size:14px;font-weight:600;}
+    .stat-item .stat-bar{width:100%;height:3px;background:rgba(0,0,0,0.06);border-radius:2px;margin-top:3px;overflow:hidden;}
+    .stat-item .stat-bar .fill{height:100%;border-radius:2px;transition:.4s;}
+    .fill-hunger{background:#ff9500;}.fill-thirst{background:#409eff;}.fill-life{background:#34c759;}.fill-life.danger{background:#ff4d4f;}.fill-armor{background:#8b6b4a;}.fill-urine{background:#f7c948;}.fill-stool{background:#8b6b4a;}.fill-phlegm{background:#6bcb77;}.fill-health{background:#d4af37;}
+    .raise-actions{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px;}
+    .raise-actions .act-btn{padding:4px 14px;border-radius:20px;border:1px solid rgba(0,0,0,0.04);background:rgba(0,0,0,0.02);font-size:12px;color:#1d1d1f;cursor:pointer;transition:.15s;font-weight:500;}
+    .raise-actions .act-btn:active{transform:scale(.95);background:rgba(0,0,0,0.06);}
+    .raise-actions .act-btn.danger{color:#ff4d4f;border-color:rgba(255,77,79,0.12);}
+    .dead-tip{color:#ff4d4f;font-size:13px;font-weight:500;margin:6px 0;display:none;}
+    .bag-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0;}
+    .bag-item{background:rgba(255,255,255,0.8);border:2px solid rgba(0,0,0,0.04);border-radius:14px;padding:10px 2px;text-align:center;cursor:pointer;transition:.2s;position:relative;box-shadow:0 1px 4px rgba(0,0,0,0.02);}
+    .bag-item:active{transform:scale(.95);}
+    .bag-item.selected{border-color:#d4af37;background:rgba(212,175,55,0.08);}
+    .bag-item .icon{font-size:28px;display:block;}
+    .bag-item .name{font-size:9px;color:#86868b;display:block;margin-top:2px;line-height:1.2;}
+    .bag-item .count{position:absolute;top:-4px;right:-4px;background:#d4af37;color:#fff;font-size:9px;font-weight:600;min-width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+    .bag-item .rarity-tag{font-size:8px;font-weight:600;display:block;}
+    .bag-empty{grid-column:1/-1;text-align:center;padding:24px 0;color:#86868b;font-size:13px;}
+    .profile-hero{padding:20px 0 12px;text-align:center;}
+    .profile-hero .avatar-wrap{position:relative;display:inline-block;cursor:pointer;}
+    .profile-hero .avatar{font-size:64px;display:block;transition:transform .3s;background:rgba(255,255,255,0.6);border-radius:50%;padding:10px;border:3px solid rgba(212,175,55,0.2);width:90px;height:90px;display:flex;align-items:center;justify-content:center;}
+    .profile-hero .avatar-wrap:active .avatar{transform:scale(.95);}
+    .profile-hero .avatar-edit-hint{position:absolute;bottom:0;right:0;background:#d4af37;color:#fff;font-size:12px;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;}
+    .profile-hero .nickname-wrap{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;}
+    .profile-hero .nickname-wrap h2{font-size:22px;font-weight:700;cursor:pointer;padding:4px 12px;border-radius:12px;transition:background .2s;}
+    .profile-hero .nickname-wrap h2:active{background:rgba(0,0,0,0.04);}
+    .profile-hero .nickname-wrap .edit-icon{font-size:16px;color:#86868b;cursor:pointer;padding:4px;border-radius:50%;transition:background .2s;}
+    .profile-hero .nickname-wrap .edit-icon:active{background:rgba(0,0,0,0.04);}
+    .profile-hero .sub{font-size:14px;color:#86868b;margin-top:2px;}
+    .profile-card{background:rgba(255,255,255,0.8);backdrop-filter:blur(16px);border:1px solid rgba(0,0,0,0.04);border-radius:16px;padding:14px 18px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,0.02);}
+    .profile-card .label{font-size:14px;color:#1d1d1f;font-weight:500;}
+    .profile-card .value{font-size:16px;font-weight:600;color:#1d1d1f;}
+    .profile-card .value small{font-size:12px;font-weight:400;color:#86868b;}
+    .profile-card .value.gold{color:#d4af37;}
+    .history-section{margin-top:16px;}
+    .history-section .history-title{font-size:15px;font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
+    .history-section .history-title small{font-size:12px;color:#86868b;font-weight:400;}
+    .history-tabs{display:flex;gap:8px;margin-bottom:8px;}
+    .history-tabs .htab-btn{padding:6px 16px;border-radius:20px;border:1px solid rgba(0,0,0,0.04);background:rgba(255,255,255,0.6);font-size:12px;font-weight:600;color:#86868b;cursor:pointer;transition:all .2s;}
+    .history-tabs .htab-btn.active{background:#d4af37;color:#fff;border-color:#d4af37;}
+    .history-tabs .htab-btn:active{transform:scale(.95);}
+    .history-item{background:rgba(255,255,255,0.8);backdrop-filter:blur(12px);border:1px solid rgba(0,0,0,0.04);border-radius:12px;padding:10px 14px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,0.02);}
+    .history-item .h-left{display:flex;align-items:center;gap:10px;}
+    .history-item .h-icon{font-size:22px;}
+    .history-item .h-info .h-name{font-size:13px;font-weight:500;}
+    .history-item .h-info .h-time{font-size:10px;color:#86868b;}
+    .history-item .h-amount{font-weight:600;font-size:14px;}
+    .history-item .h-amount.positive{color:#34c759;}
+    .history-item .h-amount.negative{color:#ff4d4f;}
+    .toast-tip{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.8);background:rgba(0,0,0,0.7);backdrop-filter:blur(20px);color:#fff;padding:12px 24px;border-radius:16px;z-index:400;display:none;opacity:0;transition:.25s;font-size:14px;font-weight:500;text-align:center;max-width:80%;pointer-events:none;}
+    .toast-tip.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
+    .tab-bottom{position:fixed;bottom:0;left:0;width:100%;height:60px;background:rgba(255,255,255,0.72);backdrop-filter:blur(30px);border-top:1px solid rgba(0,0,0,0.04);display:flex;justify-content:space-around;align-items:center;z-index:98;padding-bottom:4px;}
+    .tab-item{display:flex;flex-direction:column;align-items:center;font-size:9px;color:#86868b;gap:1px;cursor:pointer;padding:4px 14px;border-radius:12px;transition:.2s;font-weight:500;}
+    .tab-item.active{color:#d4af37;}
+    .tab-item:active{transform:scale(.95);}
+    .tab-icon{font-size:20px;}
+    .detail-modal{position:fixed;inset:0;background:rgba(0,0,0,0.4);backdrop-filter:blur(16px);z-index:300;display:none;align-items:center;justify-content:center;animation:fadeIn .3s ease;}
+    .detail-modal.show{display:flex;}
+    .detail-modal .modal-box{background:rgba(255,255,255,0.95);backdrop-filter:blur(30px);border-radius:24px;padding:24px 20px 30px;width:90%;max-width:380px;max-height:85vh;overflow-y:auto;animation:slideUp .35s cubic-bezier(0.25,0.1,0.25,1);box-shadow:0 20px 60px rgba(0,0,0,0.15);}
+    .detail-modal .modal-drag{width:36px;height:4px;background:rgba(0,0,0,0.08);border-radius:2px;margin:0 auto 14px;}
+    .detail-modal .detail-icon{font-size:48px;text-align:center;display:block;margin-bottom:4px;}
+    .detail-modal .detail-name{font-size:20px;font-weight:700;text-align:center;}
+    .detail-modal .detail-rarity{text-align:center;font-size:12px;font-weight:600;margin-top:2px;}
+    .detail-modal .detail-price{text-align:center;font-size:18px;font-weight:600;color:#d4af37;margin:6px 0 12px;}
+    .detail-modal .detail-price small{font-size:12px;font-weight:400;color:#86868b;}
+    .detail-modal .detail-desc{font-size:12px;color:#86868b;text-align:center;margin-bottom:12px;line-height:1.5;}
+    .detail-modal .payment-options{display:flex;gap:10px;margin-bottom:14px;}
+    .detail-modal .payment-options .pay-btn{flex:1;padding:10px 0;border-radius:30px;border:2px solid rgba(0,0,0,0.06);background:rgba(255,255,255,0.6);font-size:13px;font-weight:600;color:#86868b;cursor:pointer;transition:all .2s;text-align:center;}
+    .detail-modal .payment-options .pay-btn.active{border-color:#d4af37;background:rgba(212,175,55,0.08);color:#d4af37;}
+    .detail-modal .payment-options .pay-btn:active{transform:scale(.95);}
+    .detail-modal .payment-options .pay-btn .sub{font-size:9px;font-weight:400;display:block;color:inherit;}
+    .detail-modal .btn-row{display:flex;gap:10px;margin-top:6px;}
+    .detail-modal .btn-row .btn{flex:1;padding:12px;border-radius:30px;border:none;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;}
+    .detail-modal .btn-row .btn:active{transform:scale(.97);opacity:0.8;}
+    .detail-modal .btn-row .btn-buy{background:#d4af37;color:#fff;}
+    .detail-modal .btn-row .btn-close{background:rgba(0,0,0,0.04);color:#86868b;}
+    .password-modal{position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(20px);z-index:350;display:none;align-items:center;justify-content:center;animation:fadeIn .3s ease;}
+    .password-modal.show{display:flex;}
+    .password-modal .modal-box{background:rgba(255,255,255,0.95);backdrop-filter:blur(30px);border-radius:24px;padding:24px 20px 30px;width:90%;max-width:360px;animation:slideUp .35s cubic-bezier(0.25,0.1,0.25,1);box-shadow:0 20px 60px rgba(0,0,0,0.15);}
+    .password-modal .modal-title{font-size:18px;font-weight:700;text-align:center;margin-bottom:4px;}
+    .password-modal .modal-sub{font-size:13px;color:#86868b;text-align:center;margin-bottom:16px;}
+    .password-modal .pwd-dots{display:flex;gap:12px;justify-content:center;margin-bottom:18px;}
+    .password-modal .pwd-dots .dot{width:16px;height:16px;border-radius:50%;border:2px solid #d4af37;background:#fff;transition:all .2s;}
+    .password-modal .pwd-dots .dot.filled{background:#d4af37;}
+    .password-modal .pwd-keyboard{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+    .password-modal .pwd-keyboard .key{padding:12px;border-radius:30px;border:1px solid rgba(0,0,0,0.04);background:rgba(255,255,255,0.6);font-size:20px;font-weight:600;color:#1d1d1f;cursor:pointer;transition:all .15s;text-align:center;}
+    .password-modal .pwd-keyboard .key:active{transform:scale(.92);background:rgba(0,0,0,0.04);}
+    .password-modal .pwd-keyboard .key.delete{font-size:14px;color:#ff4d4f;}
+    .password-modal .pwd-keyboard .key.empty{background:transparent;border:none;cursor:default;}
+    .password-modal .pwd-keyboard .key.cancel{font-size:13px;color:#86868b;background:rgba(0,0,0,0.02);}
+    .password-modal .pwd-error{color:#ff4d4f;font-size:12px;text-align:center;margin-top:10px;min-height:18px;}
+    .loading-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.3);backdrop-filter:blur(12px);z-index:400;display:none;align-items:center;justify-content:center;flex-direction:column;animation:fadeIn .3s ease;}
+    .loading-overlay.show{display:flex;}
+    .loading-overlay .spinner{width:56px;height:56px;border-radius:50%;border:4px solid rgba(255,255,255,0.2);border-top-color:#d4af37;animation:spin 0.8s linear infinite;}
+    .loading-overlay .loading-text{color:#fff;font-size:15px;font-weight:500;margin-top:14px;letter-spacing:0.5px;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+    @keyframes slideUp{from{transform:translateY(30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+    .lottery-page{padding:10px 0;}
+    .lottery-page .lottery-title{font-size:22px;font-weight:700;text-align:center;margin-bottom:4px;}
+    .lottery-page .lottery-title .gold{color:#d4af37;}
+    .lottery-page .lottery-sub{text-align:center;font-size:13px;color:#86868b;margin-bottom:16px;}
+    .wheel-container{position:relative;width:320px;height:320px;margin:0 auto 20px;}
+    .wheel-container canvas{width:100%;height:100%;border-radius:50%;box-shadow:0 8px 32px rgba(0,0,0,0.15);background:#fff;display:block;}
+    .wheel-container .center-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#d4af37;border:3px solid #fff;color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(212,175,55,0.5);transition:all .2s;z-index:10;display:flex;align-items:center;justify-content:center;}
+    .wheel-container .center-btn:active{transform:translate(-50%,-50%) scale(.92);}
+    .wheel-container .center-btn:disabled{opacity:0.5;cursor:not-allowed;}
+    .lottery-levels{display:flex;gap:10px;justify-content:center;margin:12px 0 16px;}
+    .lottery-levels .level-btn{padding:8px 16px;border-radius:30px;border:1px solid rgba(0,0,0,0.04);background:rgba(255,255,255,0.6);font-size:12px;font-weight:600;color:#86868b;cursor:pointer;transition:all .2s;text-align:center;min-width:80px;}
+    .lottery-levels .level-btn.active{background:#d4af37;color:#fff;border-color:#d4af37;}
+    .lottery-levels .level-btn:active{transform:scale(.95);}
+    .lottery-levels .level-btn .cost{font-weight:400;font-size:10px;display:block;color:inherit;}
+    .lottery-result-box{background:rgba(255,255,255,0.8);backdrop-filter:blur(12px);border:1px solid rgba(0,0,0,0.04);border-radius:16px;padding:14px 16px;text-align:center;min-height:80px;box-shadow:0 2px 8px rgba(0,0,0,0.02);margin-top:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+    .lottery-result-box .result-icon{font-size:48px;display:block;}
+    .lottery-result-box .result-name{font-size:20px;font-weight:700;margin-top:2px;}
+    .lottery-result-box .result-rarity{font-size:14px;font-weight:600;color:#d4af37;}
+    .lottery-result-box .result-empty{color:#86868b;font-size:14px;}
+    .bag-page .bag-header{display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px;}
+    .bag-page .bag-header h2{font-size:22px;font-weight:700;}
+    .bag-page .bag-header .bag-total{font-size:13px;color:#86868b;}
+    .cart-page .cart-header{display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px;}
+    .cart-page .cart-header h2{font-size:22px;font-weight:700;}
+    .cart-page .cart-header .cart-total{font-size:13px;color:#86868b;}
+    .sign-progress{background:rgba(255,255,255,0.8);backdrop-filter:blur(12px);border:1px solid rgba(0,0,0,0.04);border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.02);}
+    .sign-progress .sign-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;color:#1d1d1f;}
+    .sign-progress .sign-header span{font-size:13px;font-weight:600;}
+    .sign-progress .sign-header small{font-size:11px;color:#86868b;}
+    .sign-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+    .sign-day-item{text-align:center;padding:6px 2px;border-radius:10px;background:rgba(0,0,0,0.02);border:1px solid rgba(0,0,0,0.04);font-size:8px;transition:.2s;position:relative;min-height:52px;cursor:default;}
+    .sign-day-item.checked{background:rgba(212,175,55,0.15);border-color:#d4af37;}
+    .sign-day-item.today{border-color:#d4af37;border-width:2px;}
+    .sign-day-item.locked{opacity:0.5;}
+    .sign-day-item .day-label{font-size:7px;color:#86868b;display:block;}
+    .sign-day-item .day-reward{font-size:9px;font-weight:600;display:block;line-height:1.2;}
+    .sign-day-item .day-reward small{font-size:6px;font-weight:400;color:#86868b;display:block;}
+    .sign-day-item .check-mark{position:absolute;top:-3px;right:-3px;font-size:11px;}
+    .sign-day-item .lock-icon{font-size:10px;display:block;margin-top:2px;}
+    .sign-btn{width:100%;padding:10px;border-radius:30px;border:none;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;margin-top:8px;background:#d4af37;color:#fff;}
+    .sign-btn:active{transform:scale(.97);opacity:0.8;}
+    .sign-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;}
+    .avatar-modal{position:fixed;inset:0;background:rgba(0,0,0,0.3);backdrop-filter:blur(12px);z-index:300;display:none;align-items:flex-end;justify-content:center;animation:fadeIn .3s ease;}
+    .avatar-modal.show{display:flex;}
+    .avatar-modal .modal-box{background:rgba(255,255,255,0.9);backdrop-filter:blur(30px);border-radius:24px 24px 0 0;padding:20px 20px 30px;width:100%;max-width:500px;max-height:70vh;overflow-y:auto;animation:slideUp .35s cubic-bezier(0.25,0.1,0.25,1);}
+    .avatar-modal .modal-drag{width:36px;height:4px;background:rgba(0,0,0,0.08);border-radius:2px;margin:0 auto 14px;}
+    .avatar-modal .modal-title{font-size:17px;font-weight:600;text-align:center;margin-bottom:14px;}
+    .avatar-modal .avatar-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+    .avatar-modal .avatar-option{font-size:36px;padding:8px;text-align:center;background:rgba(255,255,255,0.5);border-radius:14px;border:3px solid transparent;cursor:pointer;transition:all .2s;}
+    .avatar-modal .avatar-option:active{transform:scale(.9);}
+    .avatar-modal .avatar-option.selected{border-color:#d4af37;background:rgba(212,175,55,0.1);}
+    .avatar-modal .close-btn{width:100%;padding:12px;border-radius:30px;border:none;background:#d4af37;color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-top:14px;transition:all .2s;}
+    .avatar-modal .close-btn:active{transform:scale(.97);opacity:0.8;}
+    .realm-display{background:linear-gradient(135deg,rgba(212,175,55,0.08),rgba(212,175,55,0.02));border:1px solid rgba(212,175,55,0.15);border-radius:12px;padding:8px 12px;margin-top:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;}
+    .realm-display .realm-name{font-size:14px;font-weight:700;color:#d4af37;}
+    .realm-display .realm-level{font-size:11px;color:#86868b;}
+    .realm-display .exp-bar-wrap{flex:1;min-width:100px;height:6px;background:rgba(0,0,0,0.06);border-radius:3px;overflow:hidden;margin:0 8px;}
+    .realm-display .exp-bar-wrap .exp-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#d4af37,#f5e6c8);transition:width .5s;}
+    .realm-display .exp-text{font-size:10px;color:#86868b;min-width:60px;text-align:right;}
+    .realm-display .realm-icon{font-size:20px;margin-right:4px;}
+    .clean-actions{display:flex;gap:8px;margin:8px 0 4px;flex-wrap:wrap;}
+    .clean-actions .clean-btn{padding:4px 14px;border-radius:20px;border:1px solid rgba(0,0,0,0.04);background:rgba(0,0,0,0.02);font-size:12px;color:#1d1d1f;cursor:pointer;transition:.15s;font-weight:500;}
+    .clean-actions .clean-btn:active{transform:scale(.95);background:rgba(0,0,0,0.06);}
+    .clean-actions .clean-btn.primary{background:#409eff;color:#fff;border-color:#409eff;}
+    .clean-actions .clean-btn.danger{background:#ff6b6b;color:#fff;border-color:#ff6b6b;}
+    .clean-actions .clean-btn.warning{background:#f7c948;color:#fff;border-color:#f7c948;}
+    .game-box{background:rgba(255,255,255,0.8);backdrop-filter:blur(12px);border:1px solid rgba(0,0,0,0.04);border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,0.02);}
+    .game-box .game-title{font-size:15px;font-weight:600;text-align:center;margin-bottom:6px;}
+    .game-box .game-result{font-size:20px;font-weight:700;text-align:center;margin:6px 0;min-height:30px;}
+    .game-box .game-result.win{color:#34c759;}
+    .game-box .game-result.lose{color:#ff4d4f;}
+    .game-box .game-info{display:flex;justify-content:space-around;font-size:12px;color:#86868b;margin-bottom:6px;}
+    .game-box .game-btn{width:100%;padding:10px;border-radius:30px;border:none;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;background:#d4af37;color:#fff;}
+    .game-box .game-btn:active{transform:scale(.97);opacity:0.8;}
+    .game-box .game-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;}
+    .game-box .cow-cards{display:flex;justify-content:center;gap:8px;font-size:36px;margin:6px 0;}
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">六个津伯 <span>·</span> 健康管家 <span class="logo-sub">🐄</span></div>
+  <div class="header-right">
+    <span class="header-btn" onclick="switchView('viewFarm')">🐄 <span class="label">牧场</span></span>
+    <span class="header-btn" onclick="openLotteryPage()">🎰</span>
+    <span class="header-btn" onclick="switchView('viewBag')">🎒 <span class="badge" id="bagBadge">0</span></span>
+    <span class="header-btn" onclick="switchView('viewCart')">🛒 <span class="badge" id="cartBadge">0</span></span>
+  </div>
+</header>
+<!-- 主页 -->
+<div class="view active" id="viewShop">
+  <div class="shop-hero">
+    <h1>六个<span class="gold">津伯</span></h1>
+    <div class="slogan">关注小牛发出的每一个健康信号，是科学学习的开始。<br>六个津伯，带着长辈的亲切与实在，做您身边专属的健康管家。<br><span class="highlight">脑袋有包，就喝六个津伯！</span><br><span class="highlight">肾虚鸡短，就喝六个津伯！</span><br><span class="highlight">常吐奶痰，就喝六个津伯！</span><br><span class="highlight">奶痰带血，就喝六个津伯！</span></div>
+    <div class="sub-slogan">每天一瓶，让小牛真正成为学习的孩子！六个津伯，聪明牛的选择！</div>
+  </div>
+  <div class="shop-search"><span class="search-icon">🔍</span><input type="text" id="shopSearch" placeholder="搜索商品..." oninput="filterShop(this.value)"></div>
+  <div class="shop-tabs">
+    <div class="tab-btn active" data-tab="all" onclick="setShopTab('all')">📦 全部</div>
+    <div class="tab-btn" data-tab="brain" onclick="setShopTab('brain')">🧠 脑袋去包</div>
+    <div class="tab-btn" data-tab="phlegm" onclick="setShopTab('phlegm')">🫁 奶痰变少</div>
+    <div class="tab-btn" data-tab="blood" onclick="setShopTab('blood')">🩸 无血丝</div>
+    <div class="tab-btn" data-tab="kidney" onclick="setShopTab('kidney')">💪 补肾</div>
+    <div class="tab-btn" data-tab="gift" onclick="setShopTab('gift')">🎁 礼盒</div>
+  </div>
+  <div class="gold-card"><div class="gold-text">💰 Z$</div><div class="gold-num" id="goldDisplayShop">10000 <small>Z$</small></div></div>
+  <div class="shop-grid" id="shopGrid"></div>
+</div>
+<!-- 牧场页 -->
+<div class="view" id="viewFarm">
+  <div class="farm-hero"><h1>六个<span class="gold">津伯</span></h1><div class="sub">喂食 · 互动 · 成长</div></div>
+  <div class="raise-box">
+    <div class="raise-header">
+      <div class="cow-area">
+        <div class="cow-mini" id="cowEmoji" onclick="handleCowTap(event)">🐂</div>
+        <div class="cow-info">
+          <h3 id="cowName">津伯</h3>
+          <p id="cowStatus">悠闲地甩尾巴</p>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="feed-btn" id="feedBtn" onclick="feedSelectedItem()" disabled>🍽️ 喂食</button>
+        <button class="equip-btn" id="equipBtn" onclick="equipSelectedItem()" disabled>🛡️ 装备</button>
+      </div>
+    </div>
+    <div class="realm-display" style="flex-wrap:wrap;">
+      <span><span class="realm-icon" id="realmIcon">🐄</span><span class="realm-name" id="realmName">凡牛境</span></span>
+      <span class="realm-level" id="realmLevel">初期</span>
+      <span style="font-size:12px;color:#d4af37;font-weight:600;" id="rankDisplay">🌟 普通</span>
+      <div class="exp-bar-wrap"><div class="exp-fill" id="expBar" style="width:0%"></div></div>
+      <span class="exp-text" id="expText">0 / 100</span>
+    </div>
+    <div class="raise-stats">
+      <div class="stat-item"><div class="stat-label">❤️ 生命</div><div class="stat-value" id="hpDisplay">100</div><div class="stat-bar"><div class="fill fill-life" id="hpBar" style="width:100%"></div></div></div>
+      <div class="stat-item"><div class="stat-label">🍗 饱食</div><div class="stat-value" id="hungerDisplay">80</div><div class="stat-bar"><div class="fill fill-hunger" id="hungerBar" style="width:80%"></div></div></div>
+      <div class="stat-item"><div class="stat-label">💧 水分</div><div class="stat-value" id="thirstDisplay">70</div><div class="stat-bar"><div class="fill fill-thirst" id="thirstBar" style="width:70%"></div></div></div>
+      <div class="stat-item"><div class="stat-label">🛡️ 护甲</div><div class="stat-value" id="armorDisplay">0</div><div class="stat-bar"><div class="fill fill-armor" id="armorBar" style="width:0%"></div></div></div>
+    </div>
+    <div class="raise-stats" style="grid-template-columns:repeat(4,1fr);">
+      <div class="stat-item"><div class="stat-label">💛 堆尿</div><div class="stat-value" id="urineDisplay">0</div><div class="stat-bar"><div class="fill fill-urine" id="urineBar" style="width:0%"></div></div></div>
+      <div class="stat-item"><div class="stat-label">🤎 堆屎</div><div class="stat-value" id="stoolDisplay">0</div><div class="stat-bar"><div class="fill fill-stool" id="stoolBar" style="width:0%"></div></div></div>
+      <div class="stat-item"><div class="stat-label">🫁 堆痰</div><div class="stat-value" id="phlegmDisplay">0</div><div class="stat-bar"><div class="fill fill-phlegm" id="phlegmBar" style="width:0%"></div></div></div>
+      <div class="stat-item"><div class="stat-label">💚 健康指数</div><div class="stat-value" id="healthDisplay">30</div><div class="stat-bar"><div class="fill fill-health" id="healthBar" style="width:30%"></div></div></div>
+    </div>
+    <div class="clean-actions">
+      <button class="clean-btn warning" onclick="cleanCow('urine')">💛 清堆尿</button>
+      <button class="clean-btn danger" onclick="cleanCow('stool')">🤎 清堆屎</button>
+      <button class="clean-btn primary" onclick="cleanCow('phlegm')">🫁 清堆痰</button>
+    </div>
+    <div id="cowSpeech" style="font-size:14px;color:#6e6e73;margin:4px 0;min-height:24px;font-weight:500;">🐄 哞~ 今天天气真好</div>
+    <div class="raise-actions">
+      <span class="act-btn" onclick="hitCow(1)">👊 轻拍</span>
+      <span class="act-btn danger" onclick="hitCow(3)">💥 三连击</span>
+    </div>
+    <div id="deadTip" class="dead-tip">⚠️ 津伯快不行了，快喂食！</div>
+  </div>
+  <div class="gold-card" style="margin-bottom:12px;"><div class="gold-text">💰 Z$</div><div class="gold-num" id="goldDisplayFarm">10000 <small>Z$</small></div></div>
+  <div style="margin-top:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><span style="font-weight:600;font-size:15px;">🎒 背包</span><span style="font-size:12px;color:#86868b;" id="bagCountLabel">0 件</span></div>
+    <div class="bag-grid" id="bagGrid"></div>
+  </div>
+</div>
+<!-- 我的页面 -->
+<div class="view" id="viewProfile">
+  <div class="profile-hero">
+    <div class="avatar-wrap" onclick="openAvatarModal()"><span class="avatar" id="profileAvatar">🐂</span><span class="avatar-edit-hint">✏️</span></div>
+    <div class="nickname-wrap"><h2 id="profileNickname" onclick="editNickname()">六个津伯</h2><span class="edit-icon" onclick="editNickname()">✏️</span></div>
+    <div class="sub">健康管家 · 尊贵会员</div>
+  </div>
+  <div class="profile-card"><span class="label">💰 Z$</span><span class="value gold" id="goldDisplayProfile">10000 <small>Z$</small></span></div>
+  <div class="profile-card"><span class="label">🎒 背包物品</span><span class="value" id="profileBagCount">0 件</span></div>
+  <div class="profile-card"><span class="label">📅 签到天数</span><span class="value" id="profileSignDays">0 天</span></div>
+  <div class="profile-card" style="cursor:pointer;" onclick="applyInstallmentCard()">
+    <span class="label">💳 分期卡</span>
+    <span class="value" id="installmentCardStatus">未办理 (10,000 Z$)</span>
+  </div>
+  <div class="profile-card" style="cursor:pointer;" onclick="handlePaymentPassword()">
+    <span class="label">🔒 支付密码</span>
+    <span class="value" id="paymentPasswordStatus">未设置</span>
+  </div>
+  <div class="game-box">
+    <div class="game-title">🐂 斗牛小游戏</div>
+    <div class="cow-cards" id="cowCards">🐂 🐄 🐮</div>
+    <div class="game-result" id="gameResult">点击开始</div>
+    <div class="game-info"><span>赢 +5,000 Z$</span><span>输 -3,000 Z$</span></div>
+    <button class="game-btn" id="gameBtn" onclick="playCowGame()">🎲 开始斗牛</button>
+  </div>
+  <div style="background:rgba(255,255,255,0.8);backdrop-filter:blur(12px);border-radius:16px;padding:14px 16px;border:1px solid rgba(0,0,0,0.04);margin-bottom:12px;">
+    <div style="font-size:13px;color:#86868b;text-align:center;">🐄 津伯说：<span id="profileQuote" style="color:#1d1d1f;font-weight:500;">今天也要好好照顾我哦~</span></div>
+  </div>
+  <div class="history-section">
+    <div class="history-title"><span>📋 交易记录</span><small id="historyCount">0 笔</small></div>
+    <div class="history-tabs">
+      <button class="htab-btn active" data-htab="all" onclick="setHistoryTab('all')">全部</button>
+      <button class="htab-btn" data-htab="pay" onclick="setHistoryTab('pay')">付款</button>
+      <button class="htab-btn" data-htab="refund" onclick="setHistoryTab('refund')">退款</button>
+    </div>
+    <div id="historyList"><div style="text-align:center;padding:20px 0;color:#86868b;font-size:13px;">暂无交易记录</div></div>
+  </div>
+  <div class="sign-progress" style="margin-top:12px;">
+    <div class="sign-header"><span>📅 每日签到</span><small id="signDayInfo">第 1 天</small></div>
+    <div class="sign-days" id="signDays"></div>
+    <button class="sign-btn" id="signBtn" onclick="doSign()">✅ 签到领奖</button>
+  </div>
+</div>
+<!-- 独立背包页面 -->
+<div class="view" id="viewBag">
+  <div class="bag-page">
+    <div class="bag-header"><h2>🎒 背包</h2><span class="bag-total" id="bagPageTotal">0 件</span></div>
+    <div class="bag-grid" id="bagPageGrid"></div>
+  </div>
+</div>
+<!-- 独立购物车页面 -->
+<div class="view" id="viewCart">
+  <div class="cart-page">
+    <div class="cart-header"><h2>🛒 购物车</h2><span class="cart-total" id="cartTotal">0 件</span></div>
+    <div id="cartList"><div style="text-align:center;padding:40px 0;color:#86868b;font-size:14px;">🛒 购物车是空的</div></div>
+  </div>
+</div>
+<!-- 独立抽奖页面 -->
+<div class="view" id="viewLottery">
+  <div class="lottery-page">
+    <div class="lottery-title">🎰 幸运<span class="gold">转盘</span></div>
+    <div class="lottery-sub">消耗Z$，赢取稀有道具！</div>
+    <div class="wheel-container">
+      <canvas id="wheelCanvas" width="600" height="600"></canvas>
+      <button class="center-btn" id="spinBtn" onclick="spinWheel()">抽奖</button>
+    </div>
+    <div class="lottery-levels">
+      <div class="level-btn active" data-level="low" onclick="setLotteryLevel('low')">低级<span class="cost">5000 Z$</span></div>
+      <div class="level-btn" data-level="mid" onclick="setLotteryLevel('mid')">中级<span class="cost">10000 Z$</span></div>
+      <div class="level-btn" data-level="high" onclick="setLotteryLevel('high')">高级<span class="cost">15000 Z$</span></div>
+    </div>
+    <div class="lottery-result-box" id="lotteryResultBox"><div class="result-empty">点击转盘中央抽奖</div></div>
+  </div>
+</div>
+<!-- 商品详情弹窗 -->
+<div class="detail-modal" id="detailModal">
+  <div class="modal-box">
+    <div class="modal-drag"></div>
+    <span class="detail-icon" id="detailIcon">🍎</span>
+    <div class="detail-name" id="detailName">商品名称</div>
+    <div class="detail-rarity" id="detailRarity" style="color:#8e8e93;">分类</div>
+    <div class="detail-price" id="detailPrice">💰 0 Z$</div>
+    <div class="detail-desc" id="detailDesc">商品功效描述</div>
+    <div class="payment-options">
+      <div class="pay-btn active" data-pay="full" onclick="selectPayment('full')">一次性购买<span class="sub">全额支付</span></div>
+      <div class="pay-btn" data-pay="installment" onclick="selectPayment('installment')">分期购买<span class="sub">3期 · 免息</span></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-buy" id="detailBuyBtn" onclick="confirmPurchase()">确认购买</button>
+      <button class="btn btn-close" onclick="closeDetail()">取消</button>
+    </div>
+  </div>
+</div>
+<!-- 支付密码弹窗 -->
+<div class="password-modal" id="passwordModal">
+  <div class="modal-box">
+    <div class="modal-title" id="pwdTitle">请输入支付密码</div>
+    <div class="modal-sub" id="pwdSub">验证身份以完成操作</div>
+    <div class="pwd-dots" id="pwdDots">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+    <div class="pwd-keyboard" id="pwdKeyboard">
+      <div class="key" onclick="pwdInput('1')">1</div><div class="key" onclick="pwdInput('2')">2</div><div class="key" onclick="pwdInput('3')">3</div>
+      <div class="key" onclick="pwdInput('4')">4</div><div class="key" onclick="pwdInput('5')">5</div><div class="key" onclick="pwdInput('6')">6</div>
+      <div class="key" onclick="pwdInput('7')">7</div><div class="key" onclick="pwdInput('8')">8</div><div class="key" onclick="pwdInput('9')">9</div>
+      <div class="key empty"></div><div class="key" onclick="pwdInput('0')">0</div><div class="key delete" onclick="pwdDelete()">⌫</div>
+      <div class="key empty"></div><div class="key cancel" onclick="closePasswordModal()">取消</div><div class="key empty"></div>
+    </div>
+    <div class="pwd-error" id="pwdError"></div>
+  </div>
+</div>
+<!-- 加载动画 -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text" id="loadingText">处理中...</div>
+</div>
+<!-- 头像选择弹窗 -->
+<div class="avatar-modal" id="avatarModal">
+  <div class="modal-box"><div class="modal-drag"></div><div class="modal-title">选择你的头像</div><div class="avatar-grid" id="avatarGrid"></div><button class="close-btn" onclick="closeAvatarModal()">✅ 确认选择</button></div>
+</div>
+<!-- Toast -->
+<div class="toast-tip" id="toastTip"></div>
+<!-- 底部导航 -->
+<div class="tab-bottom">
+  <div class="tab-item active" onclick="switchView('viewShop')"><span class="tab-icon">🏪</span>主页</div>
+  <div class="tab-item" onclick="switchView('viewFarm')"><span class="tab-icon">🐄</span>牧场</div>
+  <div class="tab-item" onclick="switchView('viewProfile')"><span class="tab-icon">👤</span>我的</div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var REALMS = [
+    { name: '凡牛境', icon: '🐄', levels: ['初期', '中期', '巅峰'] },
+    { name: '铜皮境', icon: '🟫', levels: ['初期', '中期', '巅峰'] },
+    { name: '铁骨境', icon: '⚫', levels: ['初期', '中期', '巅峰'] },
+    { name: '银角境', icon: '🥈', levels: ['初期', '中期', '巅峰'] },
+    { name: '金瞳境', icon: '👁️', levels: ['初期', '中期', '巅峰'] },
+    { name: '玉体境', icon: '💎', levels: ['初期', '中期', '巅峰'] },
+    { name: '灵牛境', icon: '🧠', levels: ['初期', '中期', '巅峰'] },
+    { name: '圣牛境', icon: '✨', levels: ['初期', '中期', '巅峰'] },
+    { name: '神牛境', icon: '⚡', levels: ['初期', '中期', '巅峰'] },
+    { name: '混沌牛祖境', icon: '🌌', levels: ['初期', '中期', '巅峰'] }
+  ];
+  var EXP_PER_LEVEL = 100;
+  var RANKS = [
+    { name: '普通', icon: '⭐', color: '#8e8e93' },
+    { name: '稀有', icon: '🌟', color: '#409eff' },
+    { name: '史诗', icon: '💜', color: '#af52de' },
+    { name: '传说', icon: '🔥', color: '#ff9500' },
+    { name: '神话', icon: '✨', color: '#ff6b6b' },
+    { name: '至尊', icon: '👑', color: '#d4af37' },
+    { name: '无双', icon: '🌈', color: '#ff3b30' }
+  ];
+  var state = {
+    hp: 100, maxHp: 100,
+    hunger: 80, maxHunger: 100,
+    thirst: 70, maxThirst: 100,
+    armor: 0, maxArmor: 60,
+    urine: 0, maxUrine: 100,
+    stool: 0, maxStool: 100,
+    phlegm: 0, maxPhlegm: 100,
+    health: 30, maxHealth: 100,
+    gold: 10000,
+    signedDays: [],
+    bag: [],
+    history: [],
+    hitCount: 0, lastHitTime: 0,
+    speechTimer: null,
+    isDead: false,
+    paymentPassword: '',
+    hasInstallmentCard: false,
+    profile: { nickname: '六个津伯', avatar: '🐂' },
+    cart: [],
+    exp: 0,
+    realmIndex: 0,
+    levelIndex: 0,
+    rankIndex: 0,
+    interactCount: 0,
+    interactResetTime: 0,
+    selectedBagItemId: null,
+    historyFilter: 'all',
+    currentTab: 'all',
+    equippedArmorId: null,
+    signStartDate: null,
+    gameLocked: false,
+    healthBonus: { hpBonus: 0, armorBonus: 0, expBonus: 0 }
+  };
+  var SHOP_ITEMS = [
+    { id: 'brain_1', name: '去包灵丹', icon: '💊', type: 'brain', price: 5000, desc: '脑袋有包？来一颗！健康+8', tag: '脑袋去包', healthGain: 8 },
+    { id: 'brain_2', name: '清脑丸', icon: '🧠', type: 'brain', price: 8000, desc: '清除脑内浊气，健康+8', tag: '脑袋去包', healthGain: 8 },
+    { id: 'brain_3', name: '通窍散', icon: '🌿', type: 'brain', price: 12000, desc: '通窍活络，健康+8', tag: '脑袋去包', healthGain: 8 },
+    { id: 'brain_4', name: '醒神丹', icon: '✨', type: 'brain', price: 20000, desc: '神清气爽，健康+10', tag: '脑袋去包', healthGain: 10 },
+    { id: 'brain_5', name: '脑清宝', icon: '💎', type: 'brain', price: 50000, desc: '顶级去包圣品，健康+15', tag: '脑袋去包', healthGain: 15 },
+    { id: 'phlegm_1', name: '化痰茶', icon: '🍵', type: 'phlegm', price: 5000, desc: '奶痰变少，健康+6', tag: '奶痰变少', healthGain: 6 },
+    { id: 'phlegm_2', name: '清肺饮', icon: '🧪', type: 'phlegm', price: 10000, desc: '清肺化痰，健康+8', tag: '奶痰变少', healthGain: 8 },
+    { id: 'phlegm_3', name: '润喉露', icon: '💧', type: 'phlegm', price: 15000, desc: '润喉化痰，健康+8', tag: '奶痰变少', healthGain: 8 },
+    { id: 'phlegm_4', name: '肺宝丹', icon: '💊', type: 'phlegm', price: 30000, desc: '养肺化痰，健康+12', tag: '奶痰变少', healthGain: 12 },
+    { id: 'phlegm_5', name: '痰消圣品', icon: '🌟', type: 'phlegm', price: 80000, desc: '奶痰克星，健康+18', tag: '奶痰变少', healthGain: 18 },
+    { id: 'blood_1', name: '止血散', icon: '🩸', type: 'blood', price: 6000, desc: '奶痰带血？止血散！健康+10', tag: '无血丝', healthGain: 10 },
+    { id: 'blood_2', name: '凉血饮', icon: '🧊', type: 'blood', price: 12000, desc: '凉血止血，健康+12', tag: '无血丝', healthGain: 12 },
+    { id: 'blood_3', name: '宁血丹', icon: '💊', type: 'blood', price: 25000, desc: '宁血固本，健康+15', tag: '无血丝', healthGain: 15 },
+    { id: 'blood_4', name: '血净宝', icon: '💎', type: 'blood', price: 60000, desc: '血丝克星，健康+20', tag: '无血丝', healthGain: 20 },
+    { id: 'blood_5', name: '无血丝圣露', icon: '🌟', type: 'blood', price: 120000, desc: '顶级无血丝圣品，健康+25', tag: '无血丝', healthGain: 25 },
+    { id: 'kidney_1', name: '补肾丸', icon: '💪', type: 'kidney', price: 8000, desc: '肾虚鸡短？补肾丸！健康+8', tag: '补肾', healthGain: 8 },
+    { id: 'kidney_2', name: '固精丹', icon: '💊', type: 'kidney', price: 15000, desc: '固精补肾，健康+10', tag: '补肾', healthGain: 10 },
+    { id: 'kidney_3', name: '强肾宝', icon: '✨', type: 'kidney', price: 30000, desc: '强肾健体，健康+15', tag: '补肾', healthGain: 15 },
+    { id: 'kidney_4', name: '肾仙丹', icon: '🌟', type: 'kidney', price: 80000, desc: '补肾极品，健康+20', tag: '补肾', healthGain: 20 },
+    { id: 'kidney_5', name: '龙虎补肾膏', icon: '🐉', type: 'kidney', price: 200000, desc: '龙虎之力，健康+25', tag: '补肾', healthGain: 25 },
+    { id: 'luxury_1', name: '津伯至尊礼盒', icon: '👑', type: 'luxury', price: 1000000, desc: '一切问题全解决！健康+35', tag: '奢侈品', healthGain: 35 },
+    { id: 'luxury_2', name: '牛气冲天大礼包', icon: '🐂', type: 'luxury', price: 500000, desc: '包治百病，健康+30', tag: '奢侈品', healthGain: 30 },
+    { id: 'gift_1', name: '去包化痰礼盒', icon: '🎁', type: 'gift', price: 12000, desc: '去包+化痰，组合更划算！健康+15', tag: '礼盒', discount: '8折', healthGain: 15 },
+    { id: 'gift_2', name: '止血补肾礼盒', icon: '🎁', type: 'gift', price: 20000, desc: '止血+补肾，强强联合！健康+18', tag: '礼盒', discount: '77折', healthGain: 18 },
+    { id: 'gift_3', name: '全家福大礼包', icon: '🎁', type: 'gift', price: 35000, desc: '去包+化痰+止血+补肾！健康+25', tag: '礼盒', discount: '78折', healthGain: 25 },
+    { id: 'gift_4', name: '至尊养生礼盒', icon: '🎁', type: 'gift', price: 60000, desc: '脑清宝+肺宝丹+血净宝+强肾宝，健康+30', tag: '礼盒', discount: '75折', healthGain: 30 },
+    { id: 'gift_5', name: '牛年大吉礼盒', icon: '🎁', type: 'gift', price: 150000, desc: '所有顶级产品汇聚一盒，健康+40', tag: '礼盒', discount: '75折', healthGain: 40 },
+    { id: 'armor_1', name: '纸包痰盔甲', icon: '🛡️', type: 'armor', price: 3000, desc: '减伤30点', tag: '装备', armorValue: 30, durability: 5 },
+    { id: 'armor_2', name: '铁皮护甲', icon: '🛡️', type: 'armor', price: 8000, desc: '减伤40点', tag: '装备', armorValue: 40, durability: 6 },
+    { id: 'armor_3', name: '金甲圣衣', icon: '🛡️', type: 'armor', price: 20000, desc: '减伤60点', tag: '装备', armorValue: 60, durability: 8 }
+  ];
+  function getTodayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function getDateStr(date) {
+    return date.getFullYear() + '-' + String(date.getMonth()+1).padStart(2,'0') + '-' + String(date.getDate()).padStart(2,'0');
+  }
+  function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+  function saveGame() {
+    try {
+      var saveData = {
+        hp: state.hp, hunger: state.hunger, thirst: state.thirst, armor: state.armor,
+        urine: state.urine, stool: state.stool, phlegm: state.phlegm, health: state.health,
+        gold: state.gold, signedDays: state.signedDays, bag: state.bag, history: state.history,
+        paymentPassword: state.paymentPassword, hasInstallmentCard: state.hasInstallmentCard,
+        profile: state.profile, exp: state.exp, realmIndex: state.realmIndex, levelIndex: state.levelIndex,
+        rankIndex: state.rankIndex, equippedArmorId: state.equippedArmorId, signStartDate: state.signStartDate,
+        isDead: state.isDead
+      };
+      localStorage.setItem('sixjinbo_save', JSON.stringify(saveData));
+    } catch(e) { console.log('保存失败:', e); }
+  }
+  function loadGame() {
+    try {
+      var raw = localStorage.getItem('sixjinbo_save');
+      if (!raw) return false;
+      var data = JSON.parse(raw);
+      Object.keys(data).forEach(function(key) {
+        if (key === 'bag' && Array.isArray(data[key])) {
+          state.bag = data[key];
+        } else if (key === 'history' && Array.isArray(data[key])) {
+          state.history = data[key];
+        } else if (key === 'signedDays' && Array.isArray(data[key])) {
+          state.signedDays = data[key];
+        } else if (key === 'profile' && typeof data[key] === 'object') {
+          state.profile = data[key];
+        } else if (key === 'isDead') {
+          state.isDead = data[key];
+        } else {
+          state[key] = data[key];
+        }
+      });
+      return true;
+    } catch(e) { console.log('读档失败:', e); return false; }
+  }
+  function updateHealthBonus() {
+    var h = state.health;
+    var bonus = { hpBonus: 0, armorBonus: 0, expBonus: 0 };
+    if (h >= 90) {
+      bonus.hpBonus = 20;
+      bonus.armorBonus = 0.2;
+      bonus.expBonus = 1 + Math.random() * 3;
+    } else if (h >= 70) {
+      bonus.hpBonus = 10;
+      bonus.armorBonus = 0.1;
+      bonus.expBonus = 0.5;
+    } else if (h >= 50) {
+      bonus.hpBonus = 5;
+      bonus.armorBonus = 0.05;
+      bonus.expBonus = 0.2;
+    } else if (h <= 20) {
+      bonus.hpBonus = -10;
+      bonus.armorBonus = -0.3;
+      bonus.expBonus = -0.5;
+    } else if (h <= 35) {
+      bonus.hpBonus = -5;
+      bonus.armorBonus = -0.1;
+      bonus.expBonus = -0.2;
+    }
+    state.healthBonus = bonus;
+    state.maxHp = 100 + bonus.hpBonus;
+    if (state.hp > state.maxHp) state.hp = state.maxHp;
+    var baseArmor = 0;
+    if (state.equippedArmorId) {
+      var armorItem = state.bag.find(function(i) { return i.id === state.equippedArmorId; });
+      if (armorItem) baseArmor = armorItem.armorValue || 0;
+    }
+    var totalArmor = baseArmor * (1 + bonus.armorBonus);
+    state.armor = Math.round(totalArmor);
+    var armorDisplay = document.getElementById('armorDisplay');
+    if (armorDisplay) armorDisplay.textContent = state.armor;
+    var armorBar = document.getElementById('armorBar');
+    if (armorBar) armorBar.style.width = Math.min(100, (state.armor / state.maxArmor) * 100) + '%';
+  }
+  function getSignDayIndex() {
+    if (!state.signStartDate) {
+      state.signStartDate = getTodayStr();
+      return 0;
+    }
+    var start = new Date(state.signStartDate);
+    var today = new Date();
+    var diff = Math.floor((today - start) / (24*60*60*1000));
+    return diff % 7;
+  }
+  function getSignDayReward(dayIndex) {
+    var rewards = [
+      { label: '📖 美术书', itemId: 'artbook' },
+      { label: '🛡️ 纸包痰盔甲', itemId: 'armor_1' },
+      { label: '🎁 去包灵丹', itemId: 'brain_1' },
+      { label: '💊 化痰茶', itemId: 'phlegm_1' },
+      { label: '💰 50万Z$', itemId: 'cash' },
+      { label: '🎁 固精丹', itemId: 'kidney_2' },
+      { label: '👑 至尊礼盒', itemId: 'luxury_1' }
+    ];
+    return rewards[dayIndex] || rewards[0];
+  }
+  function isDaySigned(dayIndex) {
+    if (!state.signStartDate) return false;
+    var start = new Date(state.signStartDate);
+    var targetDate = new Date(start);
+    targetDate.setDate(start.getDate() + dayIndex);
+    var targetStr = getDateStr(targetDate);
+    return state.signedDays.indexOf(targetStr) !== -1;
+  }
+  function getTodaySignIndex() {
+    if (!state.signStartDate) {
+      state.signStartDate = getTodayStr();
+      return 0;
+    }
+    var start = new Date(state.signStartDate);
+    var today = new Date();
+    var diff = Math.floor((today - start) / (24*60*60*1000));
+    return diff % 7;
+  }
+  
+  function renderSignDays() {
+    var container = document.getElementById('signDays');
+    if (!container) return;
+    container.innerHTML = '';
+    var todayStr = getTodayStr();
+    var todayIndex = getTodaySignIndex();
+    
+    for (var i = 0; i < 7; i++) {
+      var div = document.createElement('div');
+      div.className = 'sign-day-item';
+      var start = new Date(state.signStartDate);
+      var targetDate = new Date(start);
+      targetDate.setDate(start.getDate() + i);
+      var targetStr = getDateStr(targetDate);
+      var isChecked = state.signedDays.indexOf(targetStr) !== -1;
+      var isToday = (i === todayIndex);
+      var isFuture = (i > todayIndex);
+      
+      if (isChecked) div.classList.add('checked');
+      if (isToday) div.classList.add('today');
+      if (isFuture && !isChecked) div.classList.add('locked');
+      
+      var reward = getSignDayReward(i);
+      var dayNum = i + 1;
+      
+      var iconHtml = '';
+      if (isChecked) {
+        iconHtml = '<span class="check-mark">✅</span>';
+      } else if (isFuture) {
+        iconHtml = '<span class="lock-icon">🔒</span>';
+      } else if (isToday) {
+        iconHtml = '<span class="lock-icon" style="color:#d4af37;">👈 今天</span>';
+      }
+      
+      div.innerHTML = '<span class="day-label">第' + dayNum + '天</span>' +
+                      '<span class="day-reward">' + reward.label + '</span>' +
+                      iconHtml;
+      container.appendChild(div);
+    }
+    
+    var signedCount = state.signedDays.length;
+    var signDaysEl = document.getElementById('profileSignDays');
+    if (signDaysEl) signDaysEl.textContent = signedCount + ' 天';
+    var signDayInfo = document.getElementById('signDayInfo');
+    if (signDayInfo) signDayInfo.textContent = '第 ' + (signedCount + 1) + ' 天';
+  }
+  
+  function doSign() {
+    var todayStr = getTodayStr();
+    if (state.signedDays.indexOf(todayStr) !== -1) {
+      toast('今天已经签到了');
+      return;
+    }
+    var todayIndex = getTodaySignIndex();
+    state.signedDays.push(todayStr);
+    state.gold += 500000;
+    var reward = getSignDayReward(todayIndex);
+    if (reward.itemId === 'cash') {
+      toast('✅ 签到成功！获得 500,000 Z$');
+    } else if (reward.itemId === 'artbook') {
+      var exist = state.bag.find(function(i) { return i.id === 'artbook'; });
+      if (exist) { exist.count++; } else {
+        state.bag.push({ id: 'artbook', name: '美术书', icon: '📖', tag: '特殊', count: 1 });
+      }
+      toast('✅ 签到成功！获得 500,000 Z$ + 📖 美术书');
+    } else {
+      var shopItem = SHOP_ITEMS.find(function(i) { return i.id === reward.itemId; });
+      if (shopItem) {
+        var exist2 = state.bag.find(function(i) { return i.id === shopItem.id; });
+        if (exist2) { exist2.count++; } else {
+          var newItem = { id: shopItem.id, name: shopItem.name, icon: shopItem.icon, tag: shopItem.tag, count: 1 };
+          if (shopItem.armorValue) { newItem.armorValue = shopItem.armorValue; newItem.durability = shopItem.durability || 5; }
+          if (shopItem.healthGain) newItem.healthGain = shopItem.healthGain;
+          state.bag.push(newItem);
+        }
+        toast('✅ 签到成功！获得 500,000 Z$ + ' + shopItem.icon + ' ' + shopItem.name);
+      } else {
+        toast('✅ 签到成功！获得 500,000 Z$');
+      }
+    }
+    updateStats();
+    renderSignDays();
+    updateBagUI();
+    updateSignButton();
+    saveGame();
+  }
+  
+  function updateSignButton() {
+    var btn = document.getElementById('signBtn');
+    if (!btn) return;
+    var todayStr = getTodayStr();
+    if (state.signedDays.indexOf(todayStr) !== -1) {
+      btn.disabled = true;
+      btn.textContent = '✅ 今日已签到';
+    } else {
+      btn.disabled = false;
+      btn.textContent = '✅ 签到领奖';
+    }
+  }
+  function updateRealmUI() {
+    var realm = REALMS[state.realmIndex];
+    var levelName = realm.levels[state.levelIndex];
+    var rank = RANKS[state.rankIndex];
+    var realmIcon = document.getElementById('realmIcon');
+    if (realmIcon) realmIcon.textContent = realm.icon;
+    var realmName = document.getElementById('realmName');
+    if (realmName) realmName.textContent = realm.name;
+    var realmLevel = document.getElementById('realmLevel');
+    if (realmLevel) realmLevel.textContent = levelName;
+    var rankDisplay = document.getElementById('rankDisplay');
+    if (rankDisplay) {
+      rankDisplay.innerHTML = rank.icon + ' ' + rank.name;
+      rankDisplay.style.color = rank.color;
+    }
+    var expInLevel = state.exp % EXP_PER_LEVEL;
+    var expBar = document.getElementById('expBar');
+    if (expBar) expBar.style.width = Math.min(100, (expInLevel / EXP_PER_LEVEL) * 100) + '%';
+    var expText = document.getElementById('expText');
+    if (expText) expText.textContent = expInLevel + ' / ' + EXP_PER_LEVEL;
+  }
+  function addExp(amount) {
+    var bonus = state.healthBonus.expBonus || 0;
+    var finalAmount = Math.round(amount * (1 + bonus));
+    state.exp += finalAmount;
+    var maxExp = REALMS.length * 3 * EXP_PER_LEVEL;
+    if (state.exp >= maxExp) { state.exp = maxExp; state.realmIndex = REALMS.length - 1; state.levelIndex = 2; updateRealmUI(); return; }
+    var totalLevels = state.realmIndex * 3 + state.levelIndex;
+    var newTotalLevels = Math.floor(state.exp / EXP_PER_LEVEL);
+    if (newTotalLevels > totalLevels) {
+      var diff = newTotalLevels - totalLevels;
+      for (var i = 0; i < diff; i++) {
+        state.levelIndex++;
+        if (state.levelIndex >= 3) {
+          state.levelIndex = 0;
+          state.realmIndex++;
+          if (state.realmIndex >= REALMS.length) { state.realmIndex = REALMS.length - 1; state.levelIndex = 2; break; }
+          toast('🎉 境界突破！晋级 ' + REALMS[state.realmIndex].name + '！');
+        } else {
+          toast('⬆️ 等级提升！' + REALMS[state.realmIndex].name + '·' + REALMS[state.realmIndex].levels[state.levelIndex]);
+        }
+      }
+    }
+    updateRealmUI();
+    saveGame();
+  }
+  function handleCowTap(e) {
+    if (state.isDead) { toast('津伯已经无法回应...'); return; }
+    var now = Date.now();
+    if (now - state.interactResetTime > 120000) { state.interactCount = 0; state.interactResetTime = now; }
+    if (state.interactCount >= 5) { toast('🐄 小牛累了，让它休息一下吧'); return; }
+    state.interactCount++;
+    var el = document.getElementById('cowEmoji');
+    if (el) {
+      el.classList.remove('pop');
+      void el.offsetWidth;
+      el.classList.add('pop');
+    }
+    addExp(2);
+    setSpeech('😊 哞~ 好舒服！');
+    var statusEl = document.getElementById('cowStatus');
+    if (statusEl) statusEl.textContent = '🐂 开心地蹭了蹭你';
+    updateStats();
+    saveGame();
+  }
+  function feedSelectedItem() {
+    if (state.isDead) { toast('津伯已经不行了...'); return; }
+    var selectedId = state.selectedBagItemId;
+    if (!selectedId) { toast('请先在背包中选择一个物品'); return; }
+    var bagItem = state.bag.find(function(i) { return i.id === selectedId; });
+    if (!bagItem || bagItem.count <= 0) { toast('物品不存在或已用完'); state.selectedBagItemId = null; updateBagUI(); return; }
+    var shopItem = SHOP_ITEMS.find(function(i) { return i.id === selectedId; });
+    var isFood = bagItem.tag === '脑袋去包' || bagItem.tag === '奶痰变少' || bagItem.tag === '无血丝' || bagItem.tag === '补肾' || bagItem.tag === '礼盒' || bagItem.tag === '奢侈品';
+    var isArmor = bagItem.tag === '装备';
+    if (isArmor) {
+      toast('请点击"装备"按钮来装备此物品');
+      return;
+    }
+    if (isFood) {
+      var hungerGain = 15, thirstGain = 5, hpGain = 0;
+      var healthGain = bagItem.healthGain || 5;
+      if (shopItem && shopItem.price > 50000) { hungerGain = 30; thirstGain = 15; hpGain = 10; healthGain += 5; }
+      else if (shopItem && shopItem.price > 20000) { hungerGain = 25; thirstGain = 10; hpGain = 5; healthGain += 3; }
+      else if (shopItem && shopItem.price > 10000) { hungerGain = 20; thirstGain = 8; hpGain = 3; healthGain += 2; }
+      state.hunger = Math.min(state.maxHunger, state.hunger + hungerGain);
+      state.thirst = Math.min(state.maxThirst, state.thirst + thirstGain);
+      state.hp = Math.min(state.maxHp, state.hp + hpGain);
+      state.health = Math.min(state.maxHealth, state.health + healthGain);
+      bagItem.count--;
+      if (bagItem.count <= 0) { state.bag.splice(state.bag.indexOf(bagItem), 1); state.selectedBagItemId = null; }
+      setSpeech('😋 真好吃！健康+' + healthGain);
+      var statusEl = document.getElementById('cowStatus');
+      if (statusEl) statusEl.textContent = '😋 吃得开心';
+      setCowEmoji('🐮');
+      addExp(20 + Math.floor(hungerGain / 5));
+      if (Math.random() < 0.05 && state.rankIndex < 6) {
+        state.rankIndex++;
+        toast('🎉 小牛品质提升！当前：' + RANKS[state.rankIndex].name);
+      }
+      toast('✅ 喂食成功！健康+' + healthGain);
+      updateStats();
+      updateHealthBonus();
+      updateBagUI();
+      saveGame();
+      return;
+    }
+    toast('❌ 此物品不可食用或无法使用');
+  }
+  function equipSelectedItem() {
+    if (state.isDead) { toast('津伯已经无法回应...'); return; }
+    var selectedId = state.selectedBagItemId;
+    if (!selectedId) { toast('请先在背包中选择一个物品'); return; }
+    var bagItem = state.bag.find(function(i) { return i.id === selectedId; });
+    if (!bagItem || bagItem.count <= 0) { toast('物品不存在或已用完'); state.selectedBagItemId = null; updateBagUI(); return; }
+    var isArmor = bagItem.tag === '装备';
+    if (!isArmor) { toast('❌ 此物品不是装备，无法穿戴'); return; }
+    var armorValue = bagItem.armorValue || 30;
+    if (state.equippedArmorId === selectedId) {
+      state.armor = 0;
+      state.equippedArmorId = null;
+      setSpeech('🛡️ 已卸下 ' + bagItem.name);
+      var statusEl = document.getElementById('cowStatus');
+      if (statusEl) statusEl.textContent = '🛡️ 装备已卸下';
+      setCowEmoji('🐂');
+      toast('✅ 已卸下 ' + bagItem.name);
+      updateStats();
+      updateHealthBonus();
+      updateBagUI();
+      updateEquipBtn();
+      saveGame();
+      return;
+    }
+    if (state.equippedArmorId) {
+      var oldItem = state.bag.find(function(i) { return i.id === state.equippedArmorId; });
+      state.armor = 0;
+      state.equippedArmorId = null;
+      if (oldItem) { toast('已卸下 ' + oldItem.name); }
+    }
+    var bonus = state.healthBonus.armorBonus || 0;
+    var finalArmor = Math.round(armorValue * (1 + bonus));
+    state.armor = finalArmor;
+    state.equippedArmorId = selectedId;
+    setSpeech('🛡️ 已装备 ' + bagItem.name + '！护甲 ' + finalArmor);
+    var statusEl2 = document.getElementById('cowStatus');
+    if (statusEl2) statusEl2.textContent = '🛡️ 全副武装';
+    setCowEmoji('🛡️');
+    toast('✅ 已装备 ' + bagItem.name + '（护甲' + finalArmor + '）');
+    addExp(15);
+    updateStats();
+    updateHealthBonus();
+    updateBagUI();
+    updateEquipBtn();
+    saveGame();
+  }
+  function updateEquipBtn() {
+    var btn = document.getElementById('equipBtn');
+    var selectedId = state.selectedBagItemId;
+    if (!btn) return;
+    if (!selectedId) { btn.disabled = true; btn.textContent = '🛡️ 装备'; btn.classList.remove('equipped'); return; }
+    var bagItem = state.bag.find(function(i) { return i.id === selectedId; });
+    if (!bagItem || bagItem.tag !== '装备') { btn.disabled = true; btn.textContent = '🛡️ 装备'; btn.classList.remove('equipped'); return; }
+    btn.disabled = false;
+    if (state.equippedArmorId === selectedId) {
+      btn.textContent = '🔽 卸下';
+      btn.classList.add('equipped');
+    } else {
+      btn.textContent = '🛡️ 装备';
+      btn.classList.remove('equipped');
+    }
+  }
+  function hitCow(times) {
+    if (state.isDead) { toast('津伯已经不能动了...'); return; }
+    var now = Date.now();
+    if (now - state.lastHitTime > 2000) state.hitCount = 0;
+    state.hitCount += times;
+    state.lastHitTime = now;
+    var damage = times * 3;
+    var speech = '';
+    if (state.equippedArmorId && state.armor > 0) {
+      var armorItem = state.bag.find(function(i) { return i.id === state.equippedArmorId; });
+      if (armorItem) {
+        armorItem.durability = (armorItem.durability || 5) - 1;
+        damage = Math.max(1, damage - 1);
+        if (armorItem.durability <= 0) {
+          state.armor = 0;
+          state.equippedArmorId = null;
+          toast('💔 盔甲已损坏！');
+          setSpeech('💔 盔甲坏了...');
+          var statusEl = document.getElementById('cowStatus');
+          if (statusEl) statusEl.textContent = '💔 盔甲碎裂';
+          updateEquipBtn();
+          updateBagUI();
+          saveGame();
+        } else {
+          setSpeech('🛡️ 盔甲挡住了大部分伤害！');
+          var statusEl2 = document.getElementById('cowStatus');
+          if (statusEl2) statusEl2.textContent = '🛡️ 盔甲耐久度 ' + armorItem.durability;
+        }
+      }
+    } else {
+      damage = times * 3;
+    }
+    state.hp = Math.max(0, state.hp - damage);
+    setCowEmoji('😠');
+    if (state.hitCount >= 3) {
+      speech = '😭 错了，我再也不敢了！';
+      state.hitCount = 0;
+      state.hp = Math.max(0, state.hp - 3);
+      setCowEmoji('😭');
+    } else if (state.hp < 30 && state.hp > 0) {
+      speech = '😰 错了，我再也不敢了，给我点吃的...';
+      setCowEmoji('🥺');
+      var statusEl3 = document.getElementById('cowStatus');
+      if (statusEl3) statusEl3.textContent = '😰 求饶中';
+    } else if (times === 1 && Math.random() < 0.4) {
+      var sorryList = ['😭 错了，我再也不敢了！', '🥺 我错了！别打了！', '😰 对不起！我再也不说了！'];
+      speech = sorryList[Math.floor(Math.random() * sorryList.length)];
+      setCowEmoji('🥺');
+    } else {
+      speech = times === 1 ? '然后呢？' : '哞！好疼！';
+    }
+    setSpeech(speech);
+    updateStats();
+    if (state.hp <= 0) {
+      setSpeech('🥺 求求你给我点吃的...');
+      var statusEl4 = document.getElementById('cowStatus');
+      if (statusEl4) statusEl4.textContent = '😵 奄奄一息...';
+      setCowEmoji('😵');
+      state.isDead = true;
+      var deadTip = document.getElementById('deadTip');
+      if (deadTip) deadTip.style.display = 'block';
+    }
+    saveGame();
+  }
+  function cleanCow(type) {
+    if (state.isDead) { toast('津伯已经无法回应...'); return; }
+    var nameMap = { urine: '堆尿', stool: '堆屎', phlegm: '堆痰' };
+    var valMap = { urine: 'urine', stool: 'stool', phlegm: 'phlegm' };
+    var key = valMap[type];
+    if (state[key] <= 0) { toast(nameMap[type] + '已经很干净了'); return; }
+    state[key] = 0;
+    setSpeech('🧹 清了清' + nameMap[type] + '，舒服多了！');
+    var statusEl = document.getElementById('cowStatus');
+    if (statusEl) statusEl.textContent = '🧹 清爽干净';
+    addExp(5);
+    toast('✅ ' + nameMap[type] + '已清理');
+    updateStats();
+    saveGame();
+  }
+  function updateStats() {
+    var hpDisplay = document.getElementById('hpDisplay');
+    if (hpDisplay) hpDisplay.textContent = Math.round(state.hp);
+    var hungerDisplay = document.getElementById('hungerDisplay');
+    if (hungerDisplay) hungerDisplay.textContent = Math.round(state.hunger);
+    var thirstDisplay = document.getElementById('thirstDisplay');
+    if (thirstDisplay) thirstDisplay.textContent = Math.round(state.thirst);
+    var armorDisplay = document.getElementById('armorDisplay');
+    if (armorDisplay) armorDisplay.textContent = state.armor;
+    var urineDisplay = document.getElementById('urineDisplay');
+    if (urineDisplay) urineDisplay.textContent = Math.round(state.urine);
+    var stoolDisplay = document.getElementById('stoolDisplay');
+    if (stoolDisplay) stoolDisplay.textContent = Math.round(state.stool);
+    var phlegmDisplay = document.getElementById('phlegmDisplay');
+    if (phlegmDisplay) phlegmDisplay.textContent = Math.round(state.phlegm);
+    var healthDisplay = document.getElementById('healthDisplay');
+    if (healthDisplay) healthDisplay.textContent = Math.round(state.health);
+    var hpBar = document.getElementById('hpBar');
+    if (hpBar) hpBar.style.width = Math.max(0, (state.hp / state.maxHp) * 100) + '%';
+    var hungerBar = document.getElementById('hungerBar');
+    if (hungerBar) hungerBar.style.width = Math.max(0, (state.hunger / state.maxHunger) * 100) + '%';
+    var thirstBar = document.getElementById('thirstBar');
+    if (thirstBar) thirstBar.style.width = Math.max(0, (state.thirst / state.maxThirst) * 100) + '%';
+    var armorBar = document.getElementById('armorBar');
+    if (armorBar) armorBar.style.width = Math.min(100, (state.armor / state.maxArmor) * 100) + '%';
+    var urineBar = document.getElementById('urineBar');
+    if (urineBar) urineBar.style.width = Math.min(100, (state.urine / state.maxUrine) * 100) + '%';
+    var stoolBar = document.getElementById('stoolBar');
+    if (stoolBar) stoolBar.style.width = Math.min(100, (state.stool / state.maxStool) * 100) + '%';
+    var phlegmBar = document.getElementById('phlegmBar');
+    if (phlegmBar) phlegmBar.style.width = Math.min(100, (state.phlegm / state.maxPhlegm) * 100) + '%';
+    var healthBar = document.getElementById('healthBar');
+    if (healthBar) healthBar.style.width = Math.min(100, (state.health / state.maxHealth) * 100) + '%';
+    var goldStr = state.gold.toLocaleString() + ' <small>Z$</small>';
+    ['goldDisplayShop', 'goldDisplayFarm', 'goldDisplayProfile'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.innerHTML = goldStr;
+    });
+    if (state.hp <= 0 && !state.isDead) {
+      state.isDead = true;
+      var deadTip = document.getElementById('deadTip');
+      if (deadTip) deadTip.style.display = 'block';
+      var statusEl = document.getElementById('cowStatus');
+      if (statusEl) statusEl.textContent = '😵 奄奄一息...';
+      setSpeech('🥺 求求你给我点吃的...');
+      setCowEmoji('😵');
+    } else if (state.hp > 0 && state.isDead) {
+      state.isDead = false;
+      var deadTip2 = document.getElementById('deadTip');
+      if (deadTip2) deadTip2.style.display = 'none';
+      var statusEl2 = document.getElementById('cowStatus');
+      if (statusEl2) statusEl2.textContent = '🐄 活过来了！';
+      setSpeech('哞~ 我又活过来了！');
+    }
+    if (state.hp < 20 && state.hp > 0) {
+      var statusEl3 = document.getElementById('cowStatus');
+      if (statusEl3) statusEl3.textContent = '😰 虚弱，快喂食！';
+    }
+    updateBagUI();
+    updateProfile();
+    updateRealmUI();
+    updateEquipBtn();
+    updateHealthBonus();
+  }
+  function setSpeech(text) {
+    var el = document.getElementById('cowSpeech');
+    if (el) el.textContent = '🐄 ' + text;
+  }
+  function setCowEmoji(emoji) {
+    var el = document.getElementById('cowEmoji');
+    if (el) el.textContent = emoji;
+  }
+  
+  // 背包UI - 已删除退款按钮
+  function updateBagUI() {
+    var grids = ['bagGrid', 'bagPageGrid'];
+    for (var g = 0; g < grids.length; g++) {
+      var grid = document.getElementById(grids[g]);
+      if (!grid) continue;
+      grid.innerHTML = '';
+      var total = 0;
+      for (var i = 0; i < state.bag.length; i++) {
+        var item = state.bag[i];
+        total += item.count;
+        var div = document.createElement('div');
+        div.className = 'bag-item';
+        if (state.selectedBagItemId === item.id) div.classList.add('selected');
+        var isEquipped = (state.equippedArmorId === item.id);
+        var equippedTag = isEquipped ? ' ✅已装备' : '';
+        var durabilityTag = (item.durability !== undefined && item.tag === '装备') ? ' 耐久:' + item.durability : '';
+        div.innerHTML = '<span class="icon">' + item.icon + '</span><span class="name">' + item.name + equippedTag + durabilityTag + '</span><span class="count">' + item.count + '</span><span class="rarity-tag">' + item.tag + '</span>';
+        div.onclick = (function(itemId) { return function() {
+          state.selectedBagItemId = (state.selectedBagItemId === itemId) ? null : itemId;
+          updateBagUI();
+          updateFeedBtn();
+          updateEquipBtn();
+        }; })(item.id);
+        grid.appendChild(div);
+      }
+      if (state.bag.length === 0) { grid.innerHTML = '<div class="bag-empty">🎒 背包空空如也</div>'; }
+      if (grids[g] === 'bagGrid') {
+        var countLabel = document.getElementById('bagCountLabel');
+        if (countLabel) countLabel.textContent = total + ' 件';
+        var badge = document.getElementById('bagBadge');
+        if (badge) { badge.textContent = total; badge.style.display = total > 0 ? 'flex' : 'none'; }
+      }
+      if (grids[g] === 'bagPageGrid') {
+        var pageTotal = document.getElementById('bagPageTotal');
+        if (pageTotal) pageTotal.textContent = total + ' 件';
+      }
+    }
+    updateFeedBtn();
+    updateEquipBtn();
+  }
+  
+  function updateFeedBtn() {
+    var btn = document.getElementById('feedBtn');
+    if (btn) btn.disabled = !state.selectedBagItemId;
+  }
+  
+  // 已删除 refundItem 函数
+  
+  function renderShop(filter) {
+    var grid = document.getElementById('shopGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    var items = SHOP_ITEMS;
+    if (filter) {
+      items = SHOP_ITEMS.filter(function(item) {
+        return item.name.indexOf(filter) !== -1 || item.tag.indexOf(filter) !== -1 || item.desc.indexOf(filter) !== -1;
+      });
+    } else if (state.currentTab !== 'all') {
+      if (state.currentTab === 'gift') {
+        items = SHOP_ITEMS.filter(function(item) { return item.type === 'gift'; });
+      } else {
+        items = SHOP_ITEMS.filter(function(item) { return item.type === state.currentTab; });
+      }
+    }
+    if (items.length === 0) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px 0;color:#86868b;">没有找到匹配的商品</div>';
+      return;
+    }
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i];
+      var div = document.createElement('div');
+      div.className = 'shop-item';
+      var html = '<span class="icon">' + item.icon + '</span><span class="name">' + item.name + '</span><span class="desc">' + item.desc + '</span><span class="price">💰 ' + item.price.toLocaleString() + ' Z$</span><span class="tag">' + item.tag + '</span>';
+      if (item.discount) html += '<span class="discount-badge">' + item.discount + ' 🔥</span>';
+      div.innerHTML = html;
+      div.onclick = (function(it) { return function() { openDetail(it); }; })(item);
+      grid.appendChild(div);
+    }
+  }
+  function filterShop(val) { renderShop(val); }
+  function setShopTab(tab) { state.currentTab = tab; document.querySelectorAll('.shop-tabs .tab-btn').forEach(function(btn) { btn.classList.toggle('active', btn.dataset.tab === tab); }); renderShop(); }
+  var detailItem = null;
+  var selectedPayment = 'full';
+  function openDetail(item) {
+    detailItem = item;
+    var iconEl = document.getElementById('detailIcon');
+    if (iconEl) iconEl.textContent = item.icon;
+    var nameEl = document.getElementById('detailName');
+    if (nameEl) nameEl.textContent = item.name;
+    var rarityEl = document.getElementById('detailRarity');
+    if (rarityEl) rarityEl.textContent = item.tag;
+    var priceEl = document.getElementById('detailPrice');
+    if (priceEl) priceEl.innerHTML = '💰 ' + item.price.toLocaleString() + ' Z$';
+    var descEl = document.getElementById('detailDesc');
+    if (descEl) descEl.textContent = item.desc + (item.healthGain ? ' 健康+' + item.healthGain : '');
+    selectedPayment = 'full';
+    document.querySelectorAll('.payment-options .pay-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.dataset.pay === 'full');
+    });
+    var modal = document.getElementById('detailModal');
+    if (modal) modal.classList.add('show');
+  }
+  function closeDetail() {
+    var modal = document.getElementById('detailModal');
+    if (modal) modal.classList.remove('show');
+    detailItem = null;
+  }
+  function selectPayment(type) {
+    selectedPayment = type;
+    document.querySelectorAll('.payment-options .pay-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.dataset.pay === type);
+    });
+  }
+  function confirmPurchase() {
+    if (!detailItem) return;
+    if (!state.paymentPassword) {
+      toast('请先设置支付密码');
+      handlePaymentPassword();
+      return;
+    }
+    var totalPrice = detailItem.price;
+    if (selectedPayment === 'installment') {
+      if (!state.hasInstallmentCard) { toast('请先办理分期卡（我的页面办理）'); return; }
+    }
+    if (state.gold < totalPrice) { toast('💰 余额不足！需要 ' + totalPrice.toLocaleString() + ' Z$'); return; }
+    showPasswordModal('请输入支付密码', '确认购买 ' + detailItem.name, function(pwd) {
+      if (pwd === state.paymentPassword) {
+        showLoading('正在处理订单...');
+        setTimeout(function() {
+          state.gold -= totalPrice;
+          var exist = state.bag.find(function(i) { return i.id === detailItem.id; });
+          if (exist) {
+            exist.count++;
+          } else {
+            var newItem = { id: detailItem.id, name: detailItem.name, icon: detailItem.icon, tag: detailItem.tag, count: 1 };
+            if (detailItem.armorValue) { newItem.armorValue = detailItem.armorValue; newItem.durability = detailItem.durability || 5; }
+            if (detailItem.healthGain) newItem.healthGain = detailItem.healthGain;
+            state.bag.push(newItem);
+          }
+          addHistory('pay', detailItem.name, detailItem.icon, totalPrice);
+          toast('✅ 购买成功！获得 ' + detailItem.icon + ' ' + detailItem.name);
+          hideLoading();
+          closeDetail();
+          updateStats();
+          renderShop();
+          saveGame();
+        }, 3500);
+      } else {
+        var errorEl = document.getElementById('pwdError');
+        if (errorEl) errorEl.textContent = '❌ 支付密码错误，请重试';
+        pwdInputValue = '';
+        updatePwdDots();
+        setTimeout(function() {
+          if (errorEl) errorEl.textContent = '';
+        }, 2000);
+      }
+    });
+  }
+  function handlePaymentPassword() {
+    if (state.paymentPassword) {
+      if (confirm('已设置支付密码，点击"确定"修改密码，"取消"则取消密码')) {
+        showPasswordModal('修改支付密码', '请输入原密码', function(oldPwd) {
+          if (oldPwd === state.paymentPassword) {
+            showPasswordModal('设置新密码', '请输入6位新支付密码', function(newPwd) {
+              if (newPwd.length === 6) {
+                state.paymentPassword = newPwd;
+                toast('✅ 支付密码修改成功！');
+                var statusEl = document.getElementById('paymentPasswordStatus');
+                if (statusEl) statusEl.textContent = '已设置 ✅';
+                saveGame();
+              } else {
+                toast('❌ 密码必须为6位数字');
+              }
+            });
+          } else {
+            var errorEl = document.getElementById('pwdError');
+            if (errorEl) errorEl.textContent = '❌ 原密码错误';
+            pwdInputValue = '';
+            updatePwdDots();
+            setTimeout(function() {
+              if (errorEl) errorEl.textContent = '';
+            }, 2000);
+          }
+        });
+      } else {
+        if (confirm('确定要取消支付密码吗？')) {
+          showPasswordModal('验证身份', '请输入当前支付密码以取消', function(pwd) {
+            if (pwd === state.paymentPassword) {
+              state.paymentPassword = '';
+              toast('✅ 支付密码已取消');
+              var statusEl = document.getElementById('paymentPasswordStatus');
+              if (statusEl) statusEl.textContent = '未设置';
+              saveGame();
+            } else {
+              var errorEl = document.getElementById('pwdError');
+              if (errorEl) errorEl.textContent = '❌ 密码错误';
+              pwdInputValue = '';
+              updatePwdDots();
+              setTimeout(function() {
+                if (errorEl) errorEl.textContent = '';
+              }, 2000);
+            }
+          });
+        }
+      }
+    } else {
+      showPasswordModal('设置支付密码', '请输入6位数字支付密码', function(pwd) {
+        if (pwd.length === 6) {
+          state.paymentPassword = pwd;
+          toast('✅ 支付密码设置成功！');
+          var statusEl = document.getElementById('paymentPasswordStatus');
+          if (statusEl) statusEl.textContent = '已设置 ✅';
+          saveGame();
+        } else {
+          toast('❌ 密码必须为6位数字');
+        }
+      });
+    }
+  }
+  var pwdInputValue = '';
+  var pwdCallback = null;
+  function showPasswordModal(title, sub, callback) {
+    var titleEl = document.getElementById('pwdTitle');
+    if (titleEl) titleEl.textContent = title || '请输入支付密码';
+    var subEl = document.getElementById('pwdSub');
+    if (subEl) subEl.textContent = sub || '验证身份以完成操作';
+    var errorEl = document.getElementById('pwdError');
+    if (errorEl) errorEl.textContent = '';
+    pwdInputValue = '';
+    updatePwdDots();
+    pwdCallback = callback;
+    var modal = document.getElementById('passwordModal');
+    if (modal) modal.classList.add('show');
+  }
+  function updatePwdDots() {
+    var dots = document.querySelectorAll('#pwdDots .dot');
+    for (var i = 0; i < dots.length; i++) {
+      if (dots[i]) dots[i].classList.toggle('filled', i < pwdInputValue.length);
+    }
+  }
+  function pwdInput(num) {
+    if (pwdInputValue.length >= 6) return;
+    pwdInputValue += num;
+    updatePwdDots();
+    if (pwdInputValue.length === 6) {
+      if (pwdCallback) {
+        var pwd = pwdInputValue;
+        pwdInputValue = '';
+        updatePwdDots();
+        var modal = document.getElementById('passwordModal');
+        if (modal) modal.classList.remove('show');
+        pwdCallback(pwd);
+        pwdCallback = null;
+      }
+    }
+  }
+  function pwdDelete() { pwdInputValue = pwdInputValue.slice(0, -1); updatePwdDots(); }
+  function closePasswordModal() {
+    var modal = document.getElementById('passwordModal');
+    if (modal) modal.classList.remove('show');
+    pwdInputValue = '';
+    pwdCallback = null;
+  }
+  function showLoading(text) {
+    var loadText = document.getElementById('loadingText');
+    if (loadText) loadText.textContent = text || '处理中...';
+    var overlay = document.getElementById('loadingOverlay');
+    if (overlay) overlay.classList.add('show');
+  }
+  function hideLoading() {
+    var overlay = document.getElementById('loadingOverlay');
+    if (overlay) overlay.classList.remove('show');
+  }
+  function addHistory(type, name, icon, amount) {
+    var time = new Date().toLocaleString();
+    state.history.push({ type: type, name: name, icon: icon, amount: amount, time: time });
+    if (state.history.length > 50) state.history.shift();
+    renderHistory();
+    saveGame();
+  }
+  function renderHistory() {
+    var list = document.getElementById('historyList');
+    if (!list) return;
+    var filtered = state.history;
+    if (state.historyFilter === 'pay') filtered = state.history.filter(function(h) { return h.type === 'pay'; });
+    else if (state.historyFilter === 'refund') filtered = state.history.filter(function(h) { return h.type === 'refund'; });
+    if (filtered.length === 0) {
+      list.innerHTML = '<div style="text-align:center;padding:20px 0;color:#86868b;font-size:13px;">暂无交易记录</div>';
+      return;
+    }
+    list.innerHTML = '';
+    for (var i = filtered.length - 1; i >= 0; i--) {
+      var h = filtered[i];
+      var div = document.createElement('div');
+      div.className = 'history-item';
+      var cls = h.type === 'pay' ? 'negative' : 'positive';
+      var sign = h.type === 'pay' ? '-' : '+';
+      div.innerHTML = '<div class="h-left"><span class="h-icon">' + h.icon + '</span><div class="h-info"><div class="h-name">' + (h.type === 'pay' ? '购买 ' : '退款 ') + h.name + '</div><div class="h-time">' + h.time + '</div></div></div><span class="h-amount ' + cls + '">' + sign + h.amount.toLocaleString() + ' Z$</span>';
+      list.appendChild(div);
+    }
+    var countEl = document.getElementById('historyCount');
+    if (countEl) countEl.textContent = state.history.length + ' 笔';
+  }
+  function setHistoryTab(tab) {
+    state.historyFilter = tab;
+    document.querySelectorAll('.history-tabs .htab-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.dataset.htab === tab);
+    });
+    renderHistory();
+  }
+  function applyInstallmentCard() {
+    if (state.hasInstallmentCard) { toast('您已拥有分期卡'); return; }
+    if (!state.paymentPassword) { toast('请先设置支付密码'); return; }
+    if (state.gold < 10000) { toast('余额不足，办理分期卡需要10,000 Z$'); return; }
+    showPasswordModal('办理分期卡', '将扣除10,000 Z$', function(pwd) {
+      if (pwd === state.paymentPassword) {
+        state.gold -= 10000;
+        state.hasInstallmentCard = true;
+        addHistory('pay', '分期卡办理', '💳', 10000);
+        toast('✅ 分期卡办理成功！');
+        updateStats();
+        var statusEl = document.getElementById('installmentCardStatus');
+        if (statusEl) statusEl.textContent = '已办理 ✅';
+        saveGame();
+      } else {
+        var errorEl = document.getElementById('pwdError');
+        if (errorEl) errorEl.textContent = '❌ 支付密码错误';
+        pwdInputValue = '';
+        updatePwdDots();
+        setTimeout(function() {
+          if (errorEl) errorEl.textContent = '';
+        }, 2000);
+      }
+    });
+  }
+  var avatars = ['🐂', '🐄', '🐮', '🐑', '🐔', '🦊', '🐶', '🐷', '🐱', '🐰', '🐴', '🦄', '🐲', '🐵', '🐨', '🐼', '🐸', '🦁', '🐯', '🐻'];
+  function openAvatarModal() {
+    var grid = document.getElementById('avatarGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    for (var i = 0; i < avatars.length; i++) {
+      var div = document.createElement('div');
+      div.className = 'avatar-option' + (avatars[i] === state.profile.avatar ? ' selected' : '');
+      div.textContent = avatars[i];
+      div.onclick = (function(emoji) { return function() {
+        document.querySelectorAll('#avatarGrid .avatar-option').forEach(function(el) { el.classList.remove('selected'); });
+        this.classList.add('selected');
+        state.profile.avatar = emoji;
+        var avatarEl = document.getElementById('profileAvatar');
+        if (avatarEl) avatarEl.textContent = emoji;
+        saveGame();
+      }; })(avatars[i]);
+      grid.appendChild(div);
+    }
+    var modal = document.getElementById('avatarModal');
+    if (modal) modal.classList.add('show');
+  }
+  function closeAvatarModal() {
+    var modal = document.getElementById('avatarModal');
+    if (modal) modal.classList.remove('show');
+  }
+  function editNickname() {
+    var newName = prompt('请输入新的昵称：', state.profile.nickname);
+    if (newName && newName.trim()) {
+      state.profile.nickname = newName.trim();
+      var nicknameEl = document.getElementById('profileNickname');
+      if (nicknameEl) nicknameEl.textContent = state.profile.nickname;
+      toast('✅ 昵称已更新为 ' + state.profile.nickname);
+      saveGame();
+    }
+  }
+  function updateProfile() {
+    var total = 0;
+    for (var i = 0; i < state.bag.length; i++) {
+      total += state.bag[i].count;
+    }
+    var bagCountEl = document.getElementById('profileBagCount');
+    if (bagCountEl) bagCountEl.textContent = total + ' 件';
+    var signDaysEl = document.getElementById('profileSignDays');
+    if (signDaysEl) signDaysEl.textContent = state.signedDays.length + ' 天';
+    var cardStatusEl = document.getElementById('installmentCardStatus');
+    if (cardStatusEl) cardStatusEl.textContent = state.hasInstallmentCard ? '已办理 ✅' : '未办理 (10,000 Z$)';
+    var pwdStatusEl = document.getElementById('paymentPasswordStatus');
+    if (pwdStatusEl) pwdStatusEl.textContent = state.paymentPassword ? '已设置 ✅' : '未设置';
+  }
+  function playCowGame() {
+    if (state.gameLocked) return;
+    if (state.gold < 3000) { toast('💰 余额不足3,000 Z$，无法参加斗牛'); return; }
+    state.gameLocked = true;
+    var btn = document.getElementById('gameBtn');
+    if (btn) btn.disabled = true;
+    var result = Math.random() < 0.5 ? 'win' : 'lose';
+    var resultEl = document.getElementById('gameResult');
+    if (result === 'win') {
+      var winAmount = 5000;
+      state.gold += winAmount;
+      if (resultEl) { resultEl.className = 'game-result win'; resultEl.textContent = '🎉 赢了！+' + winAmount + ' Z$'; }
+      addHistory('pay', '斗牛赢了', '🐂', winAmount);
+      toast('🎉 斗牛赢了！+' + winAmount + ' Z$');
+    } else {
+      var loseAmount = 3000;
+      state.gold -= loseAmount;
+      if (resultEl) { resultEl.className = 'game-result lose'; resultEl.textContent = '😢 输了！-' + loseAmount + ' Z$'; }
+      addHistory('pay', '斗牛输了', '🐂', -loseAmount);
+      toast('😢 斗牛输了！-' + loseAmount + ' Z$');
+    }
+    var cards = ['🐂', '🐄', '🐮', '🐃', '🐂', '🐄'];
+    var shuffled = cards.sort(function() { return Math.random() - 0.5; });
+    var cardsEl = document.getElementById('cowCards');
+    if (cardsEl) cardsEl.textContent = shuffled.slice(0, 3).join(' ');
+    updateStats();
+    saveGame();
+    setTimeout(function() {
+      state.gameLocked = false;
+      var btn2 = document.getElementById('gameBtn');
+      if (btn2) btn2.disabled = false;
+      if (resultEl) { resultEl.textContent = '点击开始'; resultEl.className = 'game-result'; }
+    }, 2000);
+  }
+  function switchView(id) {
+    document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
+    var target = document.getElementById(id);
+    if (target) target.classList.add('active');
+    document.querySelectorAll('.tab-item').forEach(function(t) { t.classList.remove('active'); });
+    if (id === 'viewShop') {
+      var tab1 = document.querySelector('.tab-item:nth-child(1)');
+      if (tab1) tab1.classList.add('active');
+    } else if (id === 'viewFarm') {
+      var tab2 = document.querySelector('.tab-item:nth-child(2)');
+      if (tab2) tab2.classList.add('active');
+    } else if (id === 'viewProfile') {
+      var tab3 = document.querySelector('.tab-item:nth-child(3)');
+      if (tab3) tab3.classList.add('active');
+    }
+  }
+  function openLotteryPage() { switchView('viewLottery'); }
+  
+  var wheelPrizes = {
+    low: [
+      { label: '苹果', icon: '🍎', rarity: '凡品', id: 'food_apple' },
+      { label: '香蕉', icon: '🍌', rarity: '凡品', id: 'food_banana' },
+      { label: '面包', icon: '🍞', rarity: '凡品', id: 'food_bread' },
+      { label: '矿泉水', icon: '💧', rarity: '凡品', id: 'drink_water' },
+      { label: '糖果', icon: '🍬', rarity: '凡品', id: 'candy' },
+      { label: '去包灵丹', icon: '💊', rarity: '良品', id: 'brain_1' },
+      { label: '化痰茶', icon: '🍵', rarity: '良品', id: 'phlegm_1' },
+      { label: '止血散', icon: '🩸', rarity: '良品', id: 'blood_1' }
+    ],
+    mid: [
+      { label: '清脑丸', icon: '🧠', rarity: '精品', id: 'brain_2' },
+      { label: '清肺饮', icon: '🧪', rarity: '精品', id: 'phlegm_2' },
+      { label: '凉血饮', icon: '🧊', rarity: '精品', id: 'blood_2' },
+      { label: '补肾丸', icon: '💪', rarity: '精品', id: 'kidney_1' },
+      { label: '纸包痰盔甲', icon: '🛡️', rarity: '精品', id: 'armor_1' },
+      { label: '润喉露', icon: '💧', rarity: '精品', id: 'phlegm_3' },
+      { label: '固精丹', icon: '💊', rarity: '精品', id: 'kidney_2' },
+      { label: '白银宝箱', icon: '📦', rarity: '稀有', id: 'silverbox' }
+    ],
+    high: [
+      { label: '脑清宝', icon: '💎', rarity: '史诗', id: 'brain_5' },
+      { label: '痰消圣品', icon: '🌟', rarity: '史诗', id: 'phlegm_5' },
+      { label: '血净宝', icon: '💎', rarity: '史诗', id: 'blood_4' },
+      { label: '肾仙丹', icon: '🌟', rarity: '史诗', id: 'kidney_4' },
+      { label: '金甲圣衣', icon: '🛡️', rarity: '史诗', id: 'armor_3' },
+      { label: '黄金宝箱', icon: '📦', rarity: '传说', id: 'goldbox' },
+      { label: '龙虎补肾膏', icon: '🐉', rarity: '传说', id: 'kidney_5' },
+      { label: '至尊礼盒', icon: '👑', rarity: '至尊', id: 'luxury_1' }
+    ]
+  };
+  var currentLotteryLevel = 'low';
+  var isSpinning = false;
+  var wheelRotation = 0;
+  var currentPrizes = wheelPrizes.low;
+  var wheelColors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#ff6b6b', '#ffd93d', '#6bcb77', '#d4af37'];
+  
+  // 修复抽奖转盘 - 精准指针
+  function drawWheel(rotation, prizes) {
+    var canvas = document.getElementById('wheelCanvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var w = 600, h = 600, cx = 300, cy = 300, r = 270;
+    ctx.clearRect(0, 0, w, h);
+    var segCount = prizes.length;
+    var segAngle = (2 * Math.PI) / segCount;
+    for (var i = 0; i < segCount; i++) {
+      var start = i * segAngle + rotation;
+      var end = start + segAngle;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, start, end);
+      ctx.closePath();
+      ctx.fillStyle = wheelColors[i % wheelColors.length];
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      var mid = start + segAngle / 2;
+      var textR = r * 0.55;
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 26px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(0,0,0,0.3)';
+      ctx.shadowBlur = 6;
+      ctx.fillText(prizes[i].icon, cx + textR * Math.cos(mid), cy + textR * Math.sin(mid) - 8);
+      ctx.shadowBlur = 0;
+      ctx.font = 'bold 12px -apple-system, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.95)';
+      ctx.shadowColor = 'rgba(0,0,0,0.6)';
+      ctx.shadowBlur = 4;
+      ctx.fillText(prizes[i].label, cx + textR * 1.2 * Math.cos(mid), cy + textR * 1.2 * Math.sin(mid) + 12);
+      ctx.shadowBlur = 0;
+      ctx.font = 'bold 10px -apple-system, sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.7)';
+      ctx.fillText(prizes[i].rarity, cx + textR * 1.2 * Math.cos(mid), cy + textR * 1.2 * Math.sin(mid) + 28);
+    }
+    ctx.shadowBlur = 0;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 28, 0, 2 * Math.PI);
+    ctx.fillStyle = '#d4af37';
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 14px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('抽奖', cx, cy);
+    // 指针固定在正上方12点钟方向
+    var px = cx, py = 18;
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#ff3b30';
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.lineTo(px - 14, py + 28);
+    ctx.lineTo(px + 14, py + 28);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // 加一个小圆点强调指针位置
+    ctx.beginPath();
+    ctx.arc(px, py + 4, 4, 0, 2 * Math.PI);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+  }
+  
+  function setLotteryLevel(level) {
+    currentLotteryLevel = level;
+    currentPrizes = wheelPrizes[level];
+    document.querySelectorAll('.lottery-levels .level-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.dataset.level === level);
+    });
+    wheelRotation = 0;
+    drawWheel(0, currentPrizes);
+    var resultBox = document.getElementById('lotteryResultBox');
+    if (resultBox) resultBox.innerHTML = '<div class="result-empty">点击转盘中央抽奖</div>';
+  }
+  
+  function spinWheel() {
+    if (isSpinning) return;
+    var cost = currentLotteryLevel === 'low' ? 5000 : currentLotteryLevel === 'mid' ? 10000 : 15000;
+    if (state.gold < cost) {
+      toast('💰 余额不足！需要 ' + cost.toLocaleString() + ' Z$');
+      return;
+    }
+    if (!state.paymentPassword) {
+      toast('请先设置支付密码');
+      handlePaymentPassword();
+      return;
+    }
+    showPasswordModal('抽奖验证', '消耗 ' + cost.toLocaleString() + ' Z$ 抽一次', function(pwd) {
+      if (pwd === state.paymentPassword) {
+        isSpinning = true;
+        var spinBtn = document.getElementById('spinBtn');
+        if (spinBtn) spinBtn.disabled = true;
+        state.gold -= cost;
+        addHistory('pay', '抽奖(' + currentLotteryLevel + ')', '🎰', cost);
+        var targetIndex = Math.floor(Math.random() * currentPrizes.length);
+        var prize = currentPrizes[targetIndex];
+        var segAngle = (2 * Math.PI) / currentPrizes.length;
+        // 精准计算：让指针（12点钟方向 = -PI/2）对准目标扇区中心
+        var targetRotation = -Math.PI / 2 - targetIndex * segAngle - segAngle / 2;
+        var spins = 6 + Math.random() * 4;
+        var totalRotation = spins * 2 * Math.PI + targetRotation - wheelRotation;
+        var startRot = wheelRotation;
+        var endRot = startRot + totalRotation;
+        var duration = 4500 + Math.random() * 1500;
+        var startTime = Date.now();
+        function animateSpin() {
+          var elapsed = Date.now() - startTime;
+          var progress = Math.min(elapsed / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          var currentRot = startRot + totalRotation * eased;
+          drawWheel(currentRot, currentPrizes);
+          if (progress < 1) {
+            requestAnimationFrame(animateSpin);
+          } else {
+            wheelRotation = endRot;
+            isSpinning = false;
+            var spinBtn2 = document.getElementById('spinBtn');
+            if (spinBtn2) spinBtn2.disabled = false;
+            var prizeItem = SHOP_ITEMS.find(function(i) { return i.id === prize.id; });
+            if (prizeItem) {
+              var exist = state.bag.find(function(i) { return i.id === prizeItem.id; });
+              if (exist) { exist.count++; } else {
+                var newItem = { id: prizeItem.id, name: prizeItem.name, icon: prizeItem.icon, tag: prizeItem.tag, count: 1 };
+                if (prizeItem.armorValue) { newItem.armorValue = prizeItem.armorValue; newItem.durability = prizeItem.durability || 5; }
+                if (prizeItem.healthGain) newItem.healthGain = prizeItem.healthGain;
+                state.bag.push(newItem);
+              }
+              toast('🎉 抽中 ' + prize.icon + ' ' + prize.label + ' (' + prize.rarity + ')');
+              var resultBox = document.getElementById('lotteryResultBox');
+              if (resultBox) {
+                resultBox.innerHTML =
+                  '<span class="result-icon" style="font-size:48px;">' + prize.icon + '</span>' +
+                  '<span class="result-name" style="font-size:20px;font-weight:700;">' + prize.label + '</span>' +
+                  '<span class="result-rarity" style="font-size:14px;color:#d4af37;font-weight:600;">' + prize.rarity + '</span>';
+              }
+            } else {
+              toast('🎉 抽中 ' + prize.icon + ' ' + prize.label);
+              var resultBox2 = document.getElementById('lotteryResultBox');
+              if (resultBox2) {
+                resultBox2.innerHTML =
+                  '<span class="result-icon" style="font-size:48px;">' + prize.icon + '</span>' +
+                  '<span class="result-name" style="font-size:20px;font-weight:700;">' + prize.label + '</span>' +
+                  '<span class="result-rarity" style="font-size:14px;color:#d4af37;font-weight:600;">' + prize.rarity + '</span>';
+              }
+            }
+            updateStats();
+            saveGame();
+          }
+        }
+        animateSpin();
+      } else {
+        var errorEl = document.getElementById('pwdError');
+        if (errorEl) errorEl.textContent = '❌ 支付密码错误';
+        pwdInputValue = '';
+        updatePwdDots();
+        setTimeout(function() {
+          if (errorEl) errorEl.textContent = '';
+        }, 2000);
+      }
+    });
+  }
+  
+  function toast(msg) {
+    var el = document.getElementById('toastTip');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(function() { el.classList.remove('show'); }, 2500);
+  }
+  
+  function init() {
+    try {
+      var loaded = loadGame();
+      if (!loaded) {
+        state.bag = [
+          { id: 'armor_1', name: '纸包痰盔甲', icon: '🛡️', tag: '装备', count: 1, armorValue: 30, durability: 5 },
+          { id: 'armor_2', name: '铁皮护甲', icon: '🛡️', tag: '装备', count: 1, armorValue: 40, durability: 6 },
+          { id: 'brain_1', name: '去包灵丹', icon: '💊', tag: '脑袋去包', count: 2, healthGain: 8 },
+          { id: 'phlegm_1', name: '化痰茶', icon: '🍵', tag: '奶痰变少', count: 1, healthGain: 6 }
+        ];
+        if (!state.signStartDate) {
+          state.signStartDate = getTodayStr();
+        }
+        state.signedDays = [];
+      }
+      renderShop();
+      renderSignDays();
+      updateStats();
+      updateRealmUI();
+      updateHealthBonus();
+      setCowEmoji('🐂');
+      setSpeech('🐄 哞~ 今天天气真好');
+      setInterval(function(){
+        if (!state.isDead) {
+          state.urine = Math.min(state.maxUrine, state.urine + 0.15);
+          state.stool = Math.min(state.maxStool, state.stool + 0.15);
+          state.phlegm = Math.min(state.maxPhlegm, state.phlegm + 0.15);
+          state.health = Math.max(0, state.health - 0.5);
+          updateStats();
+          updateHealthBonus();
+          saveGame();
+        }
+      }, 5000);
+      setInterval(function(){
+        if (!state.isDead && state.hp > 1) {
+          var count = 0;
+          if (state.urine >= 80) count++;
+          if (state.stool >= 80) count++;
+          if (state.phlegm >= 80) count++;
+          if (count > 0) {
+            state.hp = Math.max(1, state.hp - count);
+            updateStats();
+            saveGame();
+            if (state.hp <= 1) {
+              setSpeech('🥺 快不行了... 清理一下堆尿堆屎堆痰吧');
+            }
+          }
+        }
+      }, 60000);
+      setInterval(function(){ state.interactCount = 0; }, 120000);
+      updateSignButton();
+      currentPrizes = wheelPrizes.low;
+      drawWheel(0, currentPrizes);
+      var resultBox = document.getElementById('lotteryResultBox');
+      if (resultBox) resultBox.innerHTML = '<div class="result-empty">点击转盘中央抽奖</div>';
+      scheduleCowTalk();
+      setInterval(function(){ saveGame(); }, 30000);
+    } catch(e) {
+      console.log('初始化错误:', e);
+    }
+  }
+  
+  function scheduleCowTalk() {
+    var delay = 30000 + Math.random() * 90000;
+    state.speechTimer = setTimeout(function() {
+      if (!state.isDead) {
+        var names = ['板栗', '烟头叔叔', '任崩贤', '张博飞'];
+        var name = names[Math.floor(Math.random() * names.length)];
+        setSpeech(name);
+        var statusEl = document.getElementById('cowStatus');
+        if (statusEl) statusEl.textContent = '🐂 悠闲地甩尾巴';
+        saveGame();
+      }
+      scheduleCowTalk();
+    }, delay);
+  }
+  
+  window.switchView = switchView;
+  window.openLotteryPage = openLotteryPage;
+  window.filterShop = filterShop;
+  window.setShopTab = setShopTab;
+  window.openDetail = openDetail;
+  window.closeDetail = closeDetail;
+  window.selectPayment = selectPayment;
+  window.confirmPurchase = confirmPurchase;
+  window.handleCowTap = handleCowTap;
+  window.feedSelectedItem = feedSelectedItem;
+  window.equipSelectedItem = equipSelectedItem;
+  window.hitCow = hitCow;
+  window.cleanCow = cleanCow;
+  window.doSign = doSign;
+  window.applyInstallmentCard = applyInstallmentCard;
+  window.handlePaymentPassword = handlePaymentPassword;
+  window.openAvatarModal = openAvatarModal;
+  window.closeAvatarModal = closeAvatarModal;
+  window.editNickname = editNickname;
+  window.pwdInput = pwdInput;
+  window.pwdDelete = pwdDelete;
+  window.closePasswordModal = closePasswordModal;
+  window.showPasswordModal = showPasswordModal;
+  window.setLotteryLevel = setLotteryLevel;
+  window.spinWheel = spinWheel;
+  window.setHistoryTab = setHistoryTab;
+  window.playCowGame = playCowGame;
+  window.toast = toast;
+  window.renderShop = renderShop;
+  
+  init();
+})();
+</script>
+</body>
+</html>
